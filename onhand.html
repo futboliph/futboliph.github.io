@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUTBOLI On Hand</title>
+<meta name="description" content="Live stock board for FUTBOLI PH football jerseys that are on hand and ready to take home. Shoppers see each jersey with the sizes left; staff unlock it with a team passkey to add stock and tap one less when a jersey sells at the pop-up. Maroon, green and gold, built for phones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a pop-up stall's chalkboard, quick and warm
+   IDEA: the stock tag rail behind the counter, live
+   PICTURE: the jersey list itself, size tags as hang-tags
+   COLOUR and TYPE: maroon field, pine green, gold accent; Archivo 900 italic + Inter
+   LAYOUT: one column, big tap targets, staff panel under the list */
+:root{color-scheme:light dark;--bg:light-dark(#F7F1EF,#1A0D0F);--card:light-dark(#FFFFFF,#2A1518);--ink:light-dark(#1A1213,#F6ECEA);--mute:light-dark(#6B5E5F,#C9B6B6);--line:light-dark(#EADFDE,#3E2629);--mar:#7A1218;--pine:#0E3B2C;--gold:#FFC23D;--tag:light-dark(#F3E6E6,#3A1C20);--tagink:light-dark(#7A1218,#FFD5D8);--err:light-dark(#A3141C,#FF8A8F);--ok:light-dark(#0E3B2C,#8FE0B8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:radial-gradient(ellipse at 30% 40%,#7E0B12 0%,#5A0508 70%,#3E0306 100%);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px) 28px;position:relative}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:repeating-conic-gradient(#1A1213 0% 25%,#fff 0% 50%) 0 0/14px 14px}
+.wrap{max-width:900px;margin:0 auto}
+.eye{margin:0;font-size:13px;font-weight:800;color:var(--gold)}
+h1{margin:6px 0 10px;font:italic 900 clamp(40px,8vw,64px)/1 Archivo,Inter,sans-serif;text-transform:uppercase;text-wrap:balance}
+.sub{margin:0;max-width:560px;color:#F3E2E2}
+.live{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:rgba(255,255,255,.12);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;background:#7CE0A6;box-shadow:0 0 0 0 rgba(124,224,166,.7);animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 10px rgba(124,224,166,0)}100%{box-shadow:0 0 0 0 rgba(124,224,166,0)}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+main{padding:44px max(5vw,16px) 64px}
+.search{display:flex;flex-direction:column;gap:6px;margin-bottom:20px;font-size:14px;font-weight:600}
+input{font:inherit;font-size:16px;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:100%}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.msg{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:18px;color:var(--mute)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:1/1;background:#fff}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.ph .tot{position:absolute;top:12px;left:12px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.price{font-size:14px;color:var(--mute)}.price b{color:var(--tagink);font-size:17px}
+.staff .tags{flex-direction:column;align-items:stretch}.staff .t{justify-content:space-between}
+.mk{display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 4px}.mk img{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:50%}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.name{font-weight:800;font-size:17px;line-height:1.3}
+.cat{font-size:13px;color:var(--mute)}
+.tot{background:var(--pine);color:#fff;font-size:13px;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.t{background:var(--tag);color:var(--tagink);font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.staff .t{display:inline-flex;align-items:center;gap:6px;padding:4px 4px 4px 12px}
+.btn{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:10px 18px;border-radius:999px;border:none;cursor:pointer}
+.b-mar{background:var(--mar);color:#fff}.b-pine{background:var(--pine);color:#fff}.b-ghost{background:transparent;color:var(--tagink);border:1.5px solid currentColor}
+.b-ink{background:var(--ink);color:var(--bg)}
+.sq{font:inherit;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;font-weight:800;cursor:pointer}
+.sold{background:var(--mar);color:#fff;border-color:var(--mar)}
+.n{min-width:28px;text-align:center;font-weight:800;font-size:16px}
+.panel{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.panel h2{margin:0;font-size:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.row label{flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--mar);border-color:var(--mar);color:#fff}
+.err{margin:0;color:var(--err);font-weight:600;font-size:14px}.ok{margin:0;color:var(--ok);font-weight:600;font-size:14px}
+.rm{font:inherit;background:none;border:none;color:var(--err);font-weight:700;font-size:14px;cursor:pointer;min-height:44px;padding:0 8px}
+details summary{cursor:pointer;font-weight:700;color:var(--tagink);padding:8px 0}
+.foot{margin-top:28px;font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eye">FUTBOLI PH · READY TO SHIP</p>
+<h1>On hand</h1>
+<p class="sub">Jerseys we have with us right now, no pre-order wait. Counts change the moment something sells at the pop-up.</p>
+<span class="live"><span class="dot" aria-hidden="true"></span><span id="liveTxt">Connecting…</span></span>
+</div></header>
+<main><div class="wrap">
+<label class="search">Search jerseys<input id="q" type="search" placeholder="Try Arsenal, Japan, retro…" autocomplete="off"></label>
+<p id="msg" class="msg" role="status">Loading what’s on hand…</p>
+<div id="list" class="list" aria-live="polite"></div>
+
+<section class="panel" aria-labelledby="sh">
+<h2 id="sh">Staff: update stock</h2>
+<div id="lockBox">
+<p style="margin:0 0 10px;color:var(--mute);font-size:14px">Enter the team passkey to change counts.</p>
+<form id="unlockF" class="row"><label>Passkey<input id="key" type="password" autocomplete="off"></label><button class="btn b-mar" type="submit">Unlock</button></form>
+</div>
+<div id="staffBox" hidden>
+<p style="margin:0;font-size:14px;color:var(--mute)">Unlocked. Tap <strong>−</strong> on a size when it sells. Sold-out sizes stay here at 0 and are hidden from shoppers.</p>
+<h3 style="margin:8px 0 0;font-size:16px">Add a jersey</h3>
+<label class="search" style="margin:0">Find it in the catalog<input id="aq" type="search" placeholder="e.g. Real Madrid home" autocomplete="off"></label>
+<div id="aMatches" class="pick"></div>
+<div id="aSizes" class="pick"></div>
+<form id="addF" class="row" hidden><label style="flex:0 1 140px">How many<input id="aQty" type="number" min="1" max="999" inputmode="numeric" value="1"></label><button class="btn b-pine" type="submit">Add to on hand</button></form>
+<details><summary>Change the passkey</summary><form id="keyF" class="row" style="margin-top:8px"><label>New passkey (6+ characters)<input id="nk" type="password" autocomplete="new-password"></label><button class="btn b-ghost" type="submit">Save passkey</button></form></details>
+<button id="lock" class="btn b-ink" type="button" style="align-self:flex-start">Lock</button>
+</div>
+<p id="err" class="err" role="alert" hidden></p><p id="ok" class="ok" role="status" hidden></p>
+</section>
+<p class="foot"><a href="index.html" style="color:inherit;font-weight:700">← Back to the FUTBOLI store</a><br>Order through Instagram <a href="https://www.instagram.com/futbolikitsph/" style="color:inherit">@futbolikitsph</a> or at the pop-up. Prices follow the FUTBOLI price list.</p>
+</div></main>
+<script src="config.js"></script>
+<script>
+{
+const KITS = [["Argentina 26/27 Away Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/cb78eb2ad1a33f224dc359e638e8a602.jpg",850],["Argentina 26/27 Home Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/634f55a714b539f9680d66976e72ea66.jpg",850],["Argentina 26/27 Farewell Special Edition","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/af07736390f43ab09571b73d548ee0ce.jpg",850],["Brazil 26/27 Home Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/7eb7b2087f37b0f8c4e6a7a4850d8fc7.jpg",850],["Brazil 26/27 Away Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/e890eb8191373912f994e48cd8773a42.jpg",850],["England 26/27 Away Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/b8c40447c873fabb964ee0628b1ad9b0.jpg",850],["England 26/27 Home Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/18901782342f74b6078927d117c3dd31.jpg",850],["FC Barcelona 26/27 Away Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/f11d8057ef8dcfe2257dcb54963166d3.jpg",850],["France 26/27 Home Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/4a37adb4c6037d5b50469cde57ac64dd.jpg",850],["France 26/27 Away Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/8e1808142a427a6984d21438f1db4476.jpg",850],["Spain 26/27 Home Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/233a78b9c2f10c6b5f1ced757a12b31a.jpg",850],["Spain 26/27 Away Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/fcc82d6d332c90ede900deae01b78fc9.jpg",850],["FC Barcelona × Cactus Jack","Collabs",["S","M","L","XL","2XL"],"assets/3a8200ce9c2341f09263ae2fd24c520d.jpg",850],["Manchester City 26/27 Home Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/8a3c5864c9fb43eb3f8718467029090c.jpg",850],["FC Barcelona × Olivia Rodrigo 26/27 Home Kit","Collabs",["S","M","L","XL","2XL","3XL","4XL"],"assets/b1e6b565f74b897e47fa76607714ec7d.jpg",850],["Juventus 26/27 Pink Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/20b3ba0be6635206ebfe4980da1c721f.jpg",850],["Manchester United 26/27 Away Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/a42944f2f4201bdf50fc62d2f5924a79.jpg",850],["Inter Miami 26/27 Away Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/870cb68f45b866e668bfa838db78f2a8.jpg",850],["Inter Miami 26/27 Third Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/70c57a9499fbb346a9fb5cae4fa314ac.jpg",850],["Portugal 26/27 Home Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/19d7232cc0122a911f1baf0508294910.jpg",850],["Portugal 26/27 Away Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/e49c8359e551b3eb4391c4bbdeff39d0.jpg",850],["Real Madrid 26/27 Home Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/e57f03aaa3e77d1ed7baa4eda8d85fb4.jpg",850],["Real Madrid 26/27 Away Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/48387bb7dc9344b65b2b9186056ee638.jpg",850],["Real Madrid 26/27 Third Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/5e8b3748b754a1a9c1f85baf939fd90e.jpg",850],["Norway 26/27 Home Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/125044ddfa8278fa157049cb94bb7219.jpg",850],["Norway 26/27 Away Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/9145c5e95acc08ec8963f6a8b11f3c23.jpg",850],["Norway 26/27 3rd Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/baaf8f5fb2ccc0f5a911ef32d8088309.jpg",850],["Arsenal 26/27 Away Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/f4c34e2c7da381abf2ed9c2acb3d0b50.jpg",850],["FC Barcelona × Ed Sheeran 26/27 Kit","Collabs",["S","M","L","XL","2XL","3XL","4XL"],"assets/28ed4a658665de81641f3322e68965f9.jpg",850],["AC Milan 2007 Retro Kit","Retro",["S","M","L","XL","2XL"],"assets/b84a93bc76cdf933aaadeeafad03c01b.jpg",900],["Argentina 06/07 Retro Kit","Retro",["S","M","L","XL","2XL"],"assets/2378e182ed4423d4e478edd6becb0867.jpg",900],["Germany 2010 Retro Kit","Retro",["S","M","L","XL","2XL"],"assets/677926e2d44bb031de4f6e7349549eb8.jpg",900],["Brazil 98 Retro Kit","Retro",["S","M","L","XL","2XL"],"assets/1f5c4f23b6449148c6c1a83e9843a5e1.jpg",900],["Japan 98 Away Kit","Retro",["S","M","L","XL","2XL"],"assets/196c57482606cdc772dbcb0e0d9365c2.jpg",900],["Juventus 15/16 Away Kit","Retro",["S","M","L","XL","2XL"],"assets/8a30d70a924c7da0806cbada8c48b50e.jpg",900],["Juventus 97/98 Home Retro Kit","Retro",["S","M","L","XL","2XL"],"assets/3d328486e3e75c3bc7e7de5c87689cd6.jpg",900],["Liverpool 07/08 Home Kit","Retro",["S","M","L","XL","2XL"],"assets/08095bb77c8afcb0f97144b8cc3ede66.jpg",900],["Manchester United 01/02 Retro Kit","Retro",["S","M","L","XL","2XL"],"assets/c6c9a53070680b9c88869fa3a5bb30a6.jpg",900],["Manchester United 07/08 Retro Kit","Retro",["S","M","L","XL","2XL"],"assets/cfd548504316a104af4c886b8d7ac7d0.jpg",900],["Real Madrid 12/13 Retro Kit","Retro",["S","M","L","XL","2XL"],"assets/7eaa00fc1d9d32cd25c15cc73350753f.jpg",900],["Manchester United 98/99 Retro Kit","Retro",["S","M","L","XL","2XL"],"assets/97352764192a492ae1b1538d664cf3e7.jpg",900],["Real Madrid 17/18 Retro Kit","Retro",["S","M","L","XL","2XL"],"assets/296998e78c577a8efbfc1bb9b67ea2a2.jpg",900],["Real Madrid 11/12 Retro Kit","Retro",["S","M","L","XL","2XL"],"assets/608386b8d103eef6d84bc955bde40768.jpg",900],["Santos FC 12/13 Retro Home Kit","Retro",["S","M","L","XL","2XL"],"assets/e9b9901ea0d4b91926857585264b7f66.jpg",900],["Atletico Madrid × Spider-Man Retro Away Kit","Retro",["S","M","L","XL","2XL"],"assets/aaaa3dfc715ec61db2586fa3f8395a3f.jpg",900],["Atletico Madrid × Spider-Man Retro Home Kit","Retro",["S","M","L","XL","2XL"],"assets/79b24e1aad62f05bd62f2bd5a353f535.jpg",900],["Manchester City 25/26 Away Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/56be64f163456df57838b521911c9c46.jpg",850],["Germany 26/27 Away Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/de552abec6953f3580377bc1b3b80200.jpg",850],["Philippines 26/27 Home Kit","National",["S","M","L","XL","2XL"],"assets/e3066fe18278752870f543cfcbeafc0d.jpg",850],["Philippines 26/27 Away Kit","National",["S","M","L","XL","2XL"],"assets/977dc6fea1d96c1aa8708b272b8e53b1.jpg",850],["Real Madrid 25/26 Away Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/9159c417c6d2ff54bcf95dea350d8db9.jpg",850],["Tottenham Hotspurs 26/27 Home Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/305916853b7feb53f27202528d3eb55a.jpg",850],["Inter Miami 25/26 Home Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/7add9fb8499f33cc963deb5dc20fd4c7.jpg",850],["Arsenal 26/27 Home Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/a1d4d5bc914c64a7a392ec72435bb1d9.jpg",850],["Arsenal 26/27 Third Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/4e3bfbcd5e962bf9168068b2e0dd5ac5.jpg",850],["Belgium 26/27 Home Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/8b670052df706f1a212b154075be360b.jpg",850],["Inter Milan 26/27 Home Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/656ebadc60f506ed74ef99d385f30844.jpg",850],["Chelsea 26/27 Home Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/0655af064bed77a6971eda93eec3d2b4.jpg",850],["FC Barcelona 26/27 Home Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/ea4beb7b1534cf775bad90c007aaf2b1.jpg",850],["FC Barcelona 26/27 3rd Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/efca9a7c71d82d20160e90ce5c3fd8ee.jpg",850],["FC Bayern München 26/27 Away Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/8e298c3a0ee1a1a5e1167e4827952c29.jpg",850],["FC Bayern München 26/27 Home Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/48a68cc08d13bb66c7b8c1a5aa4321d6.jpg",850],["Germany 26/27 Home Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/8f617488c576e600b43298d3e7dee4a2.jpg",850],["Inter Milan 24/25 Away Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/9843049add49450511ee3c74d9aafd5b.jpg",850],["Japan 26/27 Home Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/844dba2da1782d31959c6174cc98763d.jpg",850],["Korea 26/27 Away Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/626d982a5827db65dfdd1bae0cc1fd07.jpg",850],["Manchester City 26/27 Away Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/8c593491c4fbd2d0d6d0996bff1b9eee.jpg",850],["Tottenham Hotspur 26/27 Away Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/49a36f68fd69589f77d01a13db767c1d.jpg",850],["Juventus 25/26 Home Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/1723a47694556a1d32b2e4e8c20f538e.jpg",850],["Japan 26/27 Away Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/90667ae69ee671219bf374098a25832d.jpg",850],["Sweden 26/27 Away Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/99dc2647be14cb41a70d7402bcf44a5e.jpg",850],["Chile 26/27 Away Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/3437923656a45e65c3a5f49c7dd717b3.jpg",850],["Italy 26/27 Home Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/4320a65c3b9a7c74035793ddc0105b5f.jpg",850],["Korea 26/27 Home Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/b5404f2e4975c00de40034b7fea83252.jpg",850],["Netherlands 26/27 Home Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/81b95bb6eeaccd43ab675f2986078416.jpg",850],["USA 26/27 Home Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/98ba04e4b99dd25bc1a6d4d7b6b84397.jpg",850],["USA 26/27 Away Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/f60a7814d252dbb34fd31a0a5d28b4d3.jpg",850],["Mexico 26/27 Home Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/fa8915247aef0d42f0d95aaf2977bcf5.jpg",850],["FC Barcelona 17/18 Home Kit","Retro",["S","M","L","XL","2XL"],"assets/cbb1670df922ddfe5aa5b38e3095853d.jpg",900],["Spain 26/27 Away Women’s Cropped","Women’s",["S","M","L","XL","2XL"],"assets/18cc4c18a9deb0a58f6f0f72a08c758c.jpg",850],["Spain 26/27 Home Women’s Cropped","Women’s",["S","M","L","XL","2XL"],"assets/1ef040d103fa3aaa9b3cf4a28d7e2590.jpg",850],["Argentina 26/27 Home Women’s Cropped","Women’s",["S","M","L","XL","2XL"],"assets/b851bd0f982202e313fc235fd83fd176.jpg",850],["Brazil 26/27 Home Women’s Cropped","Women’s",["S","M","L","XL","2XL"],"assets/187232a68ddbfe22308b5270874c80e2.jpg",850],["Brazil 26/27 Away Women’s Cropped","Women’s",["S","M","L","XL","2XL"],"assets/9f698974c444561e50ef7876263b4ef1.jpg",850],["England 26/27 Home Women’s Cropped","Women’s",["S","M","L","XL","2XL"],"assets/ec207313a5b322baa92c025ba9565e2d.jpg",850],["Japan 26/27 Home Women’s Cropped","Women’s",["S","M","L","XL","2XL"],"assets/9fcb2b7f3fd0d251eb93dd752eac82b5.jpg",850],["Manchester United 25/26 3rd Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/4f1da0b8021bd542134ecd555d845537.jpg",850],["Real Madrid 99/00 Retro Away Kit","Retro",["S","M","L","XL","2XL"],"assets/4ca001dcef3b09dd49af0429b17458a2.jpg",900],["Manchester United 25/26 Away Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/15e75cee913a6a8f6b3fe2c8a30ef7ed.jpg",850],["Inter Milan 25/26 Home Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/61831aea723c89a4269577062f4093b3.jpg",850],["Real Madrid 25/26 Home Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/00fba3283aa8799e0ff3656a47a959eb.jpg",850],["Manchester United 26/27 Home Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/ab6693b24e96f8cec696d4b654419b34.jpg",850],["Portugal 25/26 Special Kit","National",["S","M","L","XL","2XL","3XL","4XL"],"assets/78a43438106c8cf474ac3b3170d5d515.jpg",850],["Real Madrid 25/26 3rd Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/e4c6b680beb5b410e4e9d9aafb7ea970.jpg",850],["Liverpool 25/26 3rd Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/bf39e18ed2e8c35b57e89cbdb4031412.jpg",850],["Tottenham Hotspur 25/26 Home Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/1d6aaf9230b9854bfd02c8f179cdb26c.jpg",850],["Arsenal 25/26 Away Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/92f50b993481124c629da349e8546bd3.jpg",850],["Aston Villa 25/26 Away Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/5f546e147658edbca1d81f2533cf6701.jpg",850],["FC Barcelona 25/26 4th Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/c509694af4959e46db974091cdea0bcc.jpg",850],["PSG 26/27 Away Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/9cb197e8325fa4fa5aff8c083fcba361.jpg",850],["Liverpool 26/27 Home Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/1a3391185ac9775f772befa5c52b2da5.jpg",850],["PSG 26/27 Home Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/f4dca6c365a132a7a575397542697ff5.jpg",850],["FC Bayern München 26/27 3rd Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/d35e5963248d7297dc927c532fdd2355.jpg",850],["Juventus 26/27 3rd Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/57912a1d057bf2bda9eff7344abedf8f.jpg",850],["Juventus 26/27 Home Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/218073b44467590647f59c3f32f2f87b.jpg",850],["Manchester United 26/27 3rd Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/a58a305c243b1385483de3298fc8a90a.jpg",850],["France Away Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/5d9b36bd527c34b9dd922215d8ac4ceb.jpg",900],["Brazil Home Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/5296c3429644f74f795dfa3923534e54.jpg",900],["Netherlands Home Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/b02c3e9e96661e0c7f34b40176a6c7dc.jpg",900],["Argentina Home Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/35366936068225312fca6ff405404359.jpg",900],["Spain Home Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/50b8bebaaa047ea96ca48d90a370d90c.jpg",900],["Mexico Home Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/edcade81dadbdb9605b9221cf44b166d.jpg",900],["Japan Home Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/118a5d1eef227c6fe24ab9b54f45d9f6.jpg",900],["Germany Home Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/0bd9f524316f2612ed9131b508a9cdde.jpg",900],["Inter Miami Home Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/0897f8c8ce98cb98945887b1e77d8e30.jpg",900],["Inter Miami Away Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/9a8912c413bd5f9f149a3315c1fe795e.jpg",900],["England Home Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/89130df93f050d0d5ebe0a0369df516b.jpg",900],["England Away Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/b9d91e1b96e40eeb8021f879955698fe.jpg",900],["Brazil Away Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/797d4e46b73a28e05976537f87ffd084.jpg",900],["Spain Away Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/c7b85f0639d22d4577be7aa119f732f4.jpg",900],["Portugal Away Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/aa29e4682fca9da68401a974b6f46547.jpg",900],["Argentina Away Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/28989a332e873bda7031f286c2ac0c5c.jpg",900],["France Home Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/f167d89e9ce89d4c3f58db3461fe9aeb.jpg",900],["Japan Away Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/80cbded4b683f76d5c66d3cd9699ae43.jpg",900],["Manchester United Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/cfb069d122bf7c77b9a256bfbe9349c7.jpg",900],["Real Madrid Home Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/3bafde2d122812a225b0892d421b6449.jpg",900],["Real Madrid Away Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/cb58d5e640ca27b85545d6581c8fbadf.jpg",900],["FC Barcelona Home Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/1132fca54cff8407c69ae1ef7b1e5b0b.jpg",900],["Real Madrid 24/25 Home Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/2461e41e10a28b54932c439def40134f.jpg",900],["Norway Home Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/fd2e89baf397ea2eef54e6680fb64fc1.jpg",900],["Como 1907 26/27 Home Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/9d3ca657b0ad40abffca661ad8a7128e.jpg",850],["Como 1907 26/27 Away Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/8cf498d8f0cc9c15b5e5cc3fb13b8495.jpg",850],["FC Barcelona 26/27 Pink Aurora Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/c5f5999ab4133525e8554c9f594c8285.jpg",850],["FC Barcelona 26/27 Blue Aurora Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/a715bd0a8786182f8d78a1502ae24460.jpg",850],["AC Milan 26/27 3rd Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/e84da791fc86752c752b422b4e3eab70.jpg",850],["Chelsea FC 26/27 Away Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/0cd0a5c78b74d34647fdaf905b5820ce.jpg",850],["AC Milan 26/27 Home Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/b31dd074367cbf53f91849ddf0de781c.jpg",850],["AC Milan 26/27 Away Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/3b3c216cc0a49d243a37f59fffdbd730.jpg",850],["FC Barcelona Pink Aurora Kids Set","Kids",["16","18","20","22","24","26","28"],"assets/5a416179b6dbf82dc71475122b50b385.jpg",900],["Arsenal 22/23 3rd Kit","Club",["S","M","L","XL","2XL","3XL","4XL"],"assets/63c48f82547ccaa57795a904e3e0cd76.jpg",850],["Scuderia Ferrari × Year Of The Horse Jersey","F1",["S","M","L","XL","2XL","3XL","4XL"],"assets/957da8c5503c5ed8b27db8a90508dd92.jpg",1200],["Scuderia Ferrari Singapore Edition Jersey (Red)","F1",["S","M","L","XL","2XL","3XL","4XL"],"assets/f4834734f4f30f9d0461594af4fbda5f.jpg",1200],["Mercedes-AMG Petronas F1 2023 Team Polo","F1",["S","M","L","XL","2XL","3XL","4XL"],"assets/eb84476f2766ad444ce7e13160e8a5a4.jpg",1200],["Scuderia Ferrari Singapore Edition Jersey (Alpine Snow)","F1",["S","M","L","XL","2XL","3XL","4XL"],"assets/48c6335132248ca5e4888df1e433aa17.jpg",1200],["Mercedes-AMG Petronas F1 Team Driver Jersey","F1",["S","M","L","XL","2XL","3XL","4XL"],"assets/d4cc1a9ea41901f775f5fe9d6575d92f.jpg",1200],["Scuderia Ferrari HP 2025 Team Polo","F1",["S","M","L","XL","2XL","3XL","4XL"],"assets/58319e1db68cc122f773df89d0156313.jpg",1200],["Mercedes-AMG Petronas F1 Team Vanda Bloom Driver Jersey","F1",["S","M","L","XL","2XL","3XL","4XL"],"assets/e37ea45649387c687e1600a0b7a290e2.jpg",1200],["Scuderia Ferrari HP Replica Polo","F1",["S","M","L","XL","2XL","3XL","4XL"],"assets/2c39836c61a3caf86471cc838163bf62.jpg",1200]];
+const API = window.FUTBOLI_STOCK_API || '';
+const ORDER = ['XS','S','M','L','XL','2XL','3XL','4XL','5XL'];
+const rank = (z) => { const i = ORDER.indexOf(z); return i < 0 ? 50 + (parseInt(z, 10) || 0) : i; };
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = (id) => document.getElementById(id);
+let rows = [], key = '', unlocked = false, pick = null, size = null, loaded = false, busy = false;
+try { key = sessionStorage.getItem('oh-key') || ''; unlocked = !!key; } catch (e) {}
+
+const show = (el, on) => { el.hidden = !on; };
+const say = (ok, err) => { $('ok').textContent = ok || ''; show($('ok'), !!ok); $('err').textContent = err || ''; show($('err'), !!err); };
+const clean = (list) => (Array.isArray(list) ? list : []).map((v) => ({ id: String(v.id || ''), n: String(v.n || ''), c: String(v.c || ''), size: String(v.size || ''), qty: Math.max(0, Math.floor(Number(v.qty) || 0)) })).filter((r) => r.id && r.n && r.size);
+const stamp = () => { $('liveTxt').textContent = 'Live · updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); };
+
+async function load() {
+  if (!API) { $('liveTxt').textContent = 'Not connected yet'; $('msg').textContent = 'Live stock isn’t connected yet. Message us on Instagram @futbolikitsph to ask what’s on hand.'; show($('msg'), true); return; }
+  if (busy) return;
+  try {
+    const r = await fetch(API + '?action=list&t=' + Date.now());
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || 'bad');
+    rows = clean(d.rows); loaded = true; stamp(); render();
+  } catch (e) { $('liveTxt').textContent = 'Reconnecting…'; if (!loaded) { $('msg').textContent = 'Couldn’t load stock. Check your connection; it will retry by itself.'; show($('msg'), true); } }
+}
+async function post(body) {
+  busy = true;
+  try {
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ key }, body)) });
+    const d = await r.json();
+    if (!d.ok) throw d;
+    if (d.rows) { rows = clean(d.rows); stamp(); }
+    return d;
+  } finally { busy = false; render(); }
+}
+const fail = (e) => {
+  if (e && e.error === 'bad_key') { unlocked = false; key = ''; try { sessionStorage.removeItem('oh-key'); } catch (x) {} render(); return say('', 'The passkey was changed. Enter the new one.'); }
+  say('', 'Couldn’t save. Check your connection and try again.');
+};
+
+function render() {
+  const q = $('q').value.trim().toLowerCase();
+  const groups = {};
+  rows.forEach((r) => { if (unlocked || r.qty > 0) (groups[r.n] = groups[r.n] || []).push(r); });
+  const names = Object.keys(groups).sort().filter((n) => !q || n.toLowerCase().includes(q));
+  $('list').innerHTML = names.map((n) => {
+    const zs = groups[n].sort((a, b) => rank(a.size) - rank(b.size));
+    const tot = zs.reduce((a, r) => a + r.qty, 0);
+    const k = KITS.find((x) => x[0] === n);
+    const img = k && k[3] ? `<img src="${esc(k[3])}" alt="${esc(n)}" loading="lazy">` : '';
+    const price = k && k[4] ? `<div class="price">from <b>₱${Number(k[4]).toLocaleString('en-US')}</b></div>` : '';
+    const tags = zs.map((r) => unlocked
+      ? `<span class="t" style="${r.qty ? '' : 'opacity:.55'}">${esc(r.size)} <button class="sq sold" data-a="dec" data-id="${esc(r.id)}" aria-label="One ${esc(n)} ${esc(r.size)} sold">−</button><span class="n">${r.qty}</span><button class="sq" data-a="inc" data-id="${esc(r.id)}" aria-label="One more ${esc(n)} ${esc(r.size)}">+</button><button class="rm" data-a="rm" data-id="${esc(r.id)}">Remove</button></span>`
+      : `<span class="t">${esc(r.size)} · ${r.qty} left</span>`).join('');
+    return `<article class="item${unlocked ? ' staff' : ''}"><div class="ph">${img}<span class="tot">${tot} on hand</span></div><div class="body"><div><div class="name">${esc(n)}</div><div class="cat">${esc(zs[0].c || '')}</div></div>${price}<div class="tags">${tags}</div></div></article>`;
+  }).join('');
+  if (loaded) { show($('msg'), !names.length); if (!names.length) $('msg').textContent = q ? 'Nothing on hand matches that search.' : 'Nothing on hand right now. Every kit in the catalog can still be pre-ordered.'; }
+  show($('lockBox'), !unlocked); show($('staffBox'), unlocked);
+  renderAdd();
+}
+function renderAdd() {
+  const aq = $('aq').value.trim().toLowerCase();
+  const m = pick == null && aq.length >= 2 ? KITS.map((k, i) => [k, i]).filter(([k]) => k[0].toLowerCase().includes(aq)).slice(0, 8) : [];
+  $('aMatches').innerHTML = m.map(([k, i]) => `<button type="button" class="chip mk" data-k="${i}">${k[3] ? `<img src="${esc(k[3])}" alt="">` : ''}${esc(k[0])}</button>`).join('');
+  const k = pick != null ? KITS[pick] : null;
+  $('aSizes').innerHTML = k ? k[2].map((z) => `<button type="button" class="chip" data-z="${esc(z)}" aria-pressed="${z === size}">${esc(z)}</button>`).join('') : '';
+  show($('addF'), !!k);
+}
+
+$('q').addEventListener('input', render);
+$('aq').addEventListener('input', () => { pick = null; size = null; renderAdd(); });
+$('aMatches').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (!b) return; pick = +b.dataset.k; size = null; $('aq').value = KITS[pick][0]; renderAdd(); });
+$('aSizes').addEventListener('click', (e) => { const b = e.target.closest('[data-z]'); if (!b) return; size = b.dataset.z; renderAdd(); });
+
+$('list').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-a]'); if (!b || !unlocked) return;
+  const r = rows.find((x) => x.id === b.dataset.id); if (!r) return;
+  say('', '');
+  if (b.dataset.a === 'rm') return post({ action: 'remove', id: r.id }).then(() => say('Removed ' + r.n + ' (' + r.size + ').')).catch(fail);
+  const d = b.dataset.a === 'inc' ? 1 : -1;
+  r.qty = Math.max(0, r.qty + d); render();
+  post({ action: 'change', id: r.id, delta: d }).then(() => { if (d < 0) say(r.n + ' (' + r.size + '): ' + r.qty + ' left.'); }).catch((x) => { r.qty -= d; fail(x); });
+});
+
+$('unlockF').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!API) return say('', 'Live stock isn’t connected yet.');
+  key = $('key').value.trim();
+  try { await post({ action: 'check' }); unlocked = true; $('key').value = ''; try { sessionStorage.setItem('oh-key', key); } catch (x) {} say('', ''); render(); }
+  catch (x) { key = ''; say('', x && x.error === 'bad_key' ? 'Wrong passkey.' : 'Couldn’t check the passkey. Try again.'); }
+});
+$('lock').addEventListener('click', () => { unlocked = false; key = ''; try { sessionStorage.removeItem('oh-key'); } catch (x) {} say('', ''); render(); });
+
+$('addF').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const k = pick != null ? KITS[pick] : null;
+  if (!k) return say('', 'Pick a jersey first.');
+  if (!size) return say('', 'Pick a size.');
+  const n = Math.min(999, parseInt($('aQty').value, 10) || 0);
+  if (n < 1) return say('', 'Add at least 1.');
+  const z = size;
+  post({ action: 'add', n: k[0], c: k[1], size: z, qty: n }).then(() => { say('Added ' + n + ' × ' + k[0] + ' (' + z + ').'); pick = null; size = null; $('aq').value = ''; $('aQty').value = '1'; renderAdd(); }).catch(fail);
+});
+
+$('keyF').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const nk = $('nk').value.trim();
+  if (nk.length < 6) return say('', 'Use at least 6 characters.');
+  post({ action: 'setkey', newKey: nk }).then(() => { key = nk; try { sessionStorage.setItem('oh-key', nk); } catch (x) {} $('nk').value = ''; say('Passkey changed. Share the new one with your team.'); }).catch(fail);
+});
+
+render();
+load();
+setInterval(() => { if (!document.hidden) load(); }, 10000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+}
+</script>
+</body>
+</html>
