@@ -79,8 +79,7 @@ details summary{cursor:pointer}
 </div>
 </div>
 <div style="flex: 1 1 380px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 520px">
-<img src="assets/8ea92423086b1fb8bdbd38dc0a91e9a1.jpg" alt="Real Madrid kit with BELLINGHAM 5 print" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 20px; transform: rotate(-3deg); box-shadow: 0 18px 40px rgba(0,0,0,0.35)">
-<img src="assets/5c1654d704e09c3bb11fff65e1268c3a.jpg" alt="Inter Miami kit with MESSI 10 print" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 20px; transform: translateY(28px) rotate(3deg); box-shadow: 0 18px 40px rgba(0,0,0,0.35)">
+<div style="grid-column: 1 / span 2; position: relative; width: 100%; aspect-ratio: 500 / 410"><img src="assets/hero-madrid.webp" alt="Real Madrid dark green third kit with BELLINGHAM 5 print, in a shopping cart" style="position: absolute; left: 16%; top: 6%; width: 40%; height: auto; transform: rotate(-9deg); filter: drop-shadow(0 10px 16px rgba(0,0,0,0.45))"><img src="assets/hero-ferrari.webp" alt="Red Ferrari jersey with a cream collar and floral print, in a shopping cart" style="position: absolute; left: 47%; top: 7%; width: 43%; height: auto; transform: rotate(8deg); filter: drop-shadow(0 10px 16px rgba(0,0,0,0.45))"><svg viewBox="0 0 500 410" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible"><path d="M60 178 L470 178 L440 330 L110 330 Z" fill="#3E0306" fill-opacity="0.62"></path><g stroke="#FFC23D" stroke-width="3" stroke-opacity="0.75"><line x1="101" y1="178" x2="143" y2="330"></line><line x1="142" y1="178" x2="176" y2="330"></line><line x1="183" y1="178" x2="209" y2="330"></line><line x1="224" y1="178" x2="242" y2="330"></line><line x1="265" y1="178" x2="275" y2="330"></line><line x1="306" y1="178" x2="308" y2="330"></line><line x1="347" y1="178" x2="341" y2="330"></line><line x1="388" y1="178" x2="374" y2="330"></line><line x1="429" y1="178" x2="407" y2="330"></line><line x1="72" y1="216" x2="462" y2="216"></line><line x1="85" y1="254" x2="455" y2="254"></line><line x1="98" y1="292" x2="448" y2="292"></line></g><path d="M60 178 L470 178 L440 330 L110 330 Z" fill="none" stroke="#FFC23D" stroke-width="8" stroke-linejoin="round"></path><path d="M60 178 L34 118 L4 118" fill="none" stroke="#FFC23D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><rect x="-6" y="108" width="34" height="20" rx="10" fill="#1A1213" stroke="#FFC23D" stroke-width="4"></rect><path d="M110 330 L100 362 L432 362" fill="none" stroke="#FFC23D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="140" cy="388" r="18" fill="#1A1213" stroke="#FFC23D" stroke-width="7"></circle><circle cx="400" cy="388" r="18" fill="#1A1213" stroke="#FFC23D" stroke-width="7"></circle><path d="M60 178 Q 265 205 470 178" fill="none" stroke="#123B2A" stroke-width="3"></path><g><ellipse class="bulb" cx="95" cy="172" rx="7" ry="10" fill="#FF4D5E"></ellipse><ellipse class="bulb" cx="160" cy="170" rx="7" ry="10" fill="#FFC23D"></ellipse><ellipse class="bulb" cx="225" cy="169" rx="7" ry="10" fill="#3DD68C"></ellipse><ellipse class="bulb" cx="290" cy="169" rx="7" ry="10" fill="#FF4D5E"></ellipse><ellipse class="bulb" cx="355" cy="170" rx="7" ry="10" fill="#FFC23D"></ellipse><ellipse class="bulb" cx="420" cy="172" rx="7" ry="10" fill="#3DD68C"></ellipse></g></svg></div>
 <img src="assets/b19d22894915c48ec8939a7bf0e4d6fa.jpg" alt="The FUTBOLI team at a pop-up booth" style="grid-column: 1 / span 2; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 20px; margin-top: 14px; box-shadow: 0 18px 40px rgba(0,0,0,0.35)">
 </div>
 </div>
@@ -485,6 +484,7 @@ details summary{cursor:pointer}
 </div>
 </sc-if>
 
+<div role="status" aria-live="polite" style="position: fixed; left: 0; right: 0; bottom: 96px; z-index: 45; display: flex; justify-content: center; padding: 0 16px; pointer-events: none"><sc-if value="{{addedMsg}}" hint-placeholder-val="{{false}}"><div style="pointer-events: auto; background: #0E3B2C; color: #FFFFFF; border-radius: 14px; padding: 12px 12px 12px 18px; display: flex; align-items: center; gap: 14px; max-width: 520px; box-shadow: 0 12px 30px rgba(26,18,19,0.3)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC23D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 6 9 17l-5-5"></path></svg><span style="font-size: 15px; font-weight: 600; line-height: 1.4">{{addedMsg}}</span><button type="button" onClick="{{openCart}}" style="font: inherit; flex: none; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 16px; border: none; border-radius: 999px; background: #FFC23D; color: #1A1213; cursor: pointer">View cart</button></div></sc-if></div>
 <sc-if value="{{showBar}}" hint-placeholder-val="{{false}}">
 <div style="position: sticky; bottom: 0; z-index: 30; background: #FFFFFF; border-top: 3px solid #7A1218; box-shadow: 0 -8px 24px rgba(26,18,19,0.12)">
 <div style="max-width: 1240px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
@@ -537,6 +537,7 @@ const FLAKES = Array.from({ length: 46 }, (_, i) => { const r = (n) => ((Math.si
 const OH_KEY = '39faff8dec2c5af0ff5a5869b7834a708a6c2e805da58eb8972041877ffadc2b';
 const ON = 'background: #7A1218; color: #FFFFFF; border: 1.5px solid #7A1218;';
 const OFF = 'background: #FFFFFF; color: #1A1213; border: 1.5px solid #CDBDBC;';
+function phPhone(v) { const d = String(v || '').replace(/[\s().-]/g, ''); const m = d.match(/^(?:\+?63|0)(9\d{9})$/); if (!m) return ''; const n = '0' + m[1]; return n.slice(0, 4) + ' ' + n.slice(4, 7) + ' ' + n.slice(7); }
 class Component extends DCLogic {
   constructor(p) {
     super(p);
@@ -556,12 +557,12 @@ class Component extends DCLogic {
     const s = this.state;
     const lines = ['FUTBOLI PH ORDER ' + s.orderNo, ''];
     items.forEach((c) => lines.push(c.qty + 'x ' + c.title + ' — ' + c.sub + ' — ' + c.lineTotal));
-    lines.push('', 'Subtotal: ' + peso(sub), fee, '', 'Name: ' + s.fname, 'Mobile: ' + s.phone, 'Email: ' + s.email, 'Instagram: ' + s.ig, 'Claim: ' + (s.method === 'ship' ? 'Shipping to ' + s.address : 'Free delivery around DLSMHSI'));
+    lines.push('', 'Subtotal: ' + peso(sub), fee, '', 'Name: ' + s.fname, 'Mobile: ' + (phPhone(s.phone) || s.phone), 'Email: ' + s.email, 'Instagram: ' + s.ig, 'Claim: ' + (s.method === 'ship' ? 'Shipping to ' + s.address : 'Free delivery around DLSMHSI'));
     if (s.notes) lines.push('Notes: ' + s.notes);
     return lines.join('\n');
   }
   componentDidMount() { this.tick = setInterval(() => this.setState({ now: Date.now() }), 1000); }
-  componentWillUnmount() { clearInterval(this.tick); if (this.ohUnsub) this.ohUnsub(); }
+  componentWillUnmount() { clearInterval(this.tick); clearTimeout(this.addedT); if (this.ohUnsub) this.ohUnsub(); }
   async initOnhand() {
     try {
       const c = typeof window !== 'undefined' ? window.claude : null;
@@ -697,7 +698,8 @@ class Component extends DCLogic {
           if (!s.selS) return this.setState({ mErr: 'Pick a size first.' });
           if (pk && (!s.pName.trim() || !s.pNum)) return this.setState({ mErr: 'Add the name and number to print.' });
           const item = { n: k.n, v: label.replace('With Player name', 'With player name'), s: s.selS, print: pk ? s.pName.trim().toUpperCase() + ' ' + s.pNum : '', unit: this.unitPrice(k, s.selV, s.selS), qty: s.mQty };
-          this.setState({ cart: s.cart.concat([item]), sel: null, cartOpen: true });
+          this.setState({ cart: s.cart.concat([item]), sel: null, added: 'Added to cart: ' + k.n + ' · Size ' + s.selS + (s.mQty > 1 ? ' · ' + s.mQty + ' pcs' : '') });
+          clearTimeout(this.addedT); this.addedT = setTimeout(() => this.setState({ added: '' }), 4000);
         }
       };
     }
@@ -714,7 +716,7 @@ class Component extends DCLogic {
       rqFields: RQ.map((f) => ({ id: 'rq-' + f[0], label: f[1], ph: f[2], value: s['rq_' + f[0]] || '', set: (e) => this.setState({ ['rq_' + f[0]]: e.target.value, rqDone: false }) })),
       rqNotes: s.rq_notes || '', rqSetNotes: (e) => this.setState({ rq_notes: e.target.value, rqDone: false }),
       rqErr: s.rqErr || false, rqDone: !!s.rqDone,
-      rqSubmit: () => { if (!(s.rq_name || '').trim() || !(s.rq_contact || '').trim() || !(s.rq_kit || '').trim()) return this.setState({ rqErr: 'Please add your name, contact and the jersey you want.' }); this.setState({ rqErr: '', rqDone: true }); },
+      rqSubmit: () => { if (!(s.rq_name || '').trim() || !(s.rq_contact || '').trim() || !(s.rq_kit || '').trim()) return this.setState({ rqErr: 'Please add your name, contact and the jersey you want.' }); { const ct = (s.rq_contact || '').trim(); if (/^[+\d][\d\s().-]*$/.test(ct) && !phPhone(ct)) return this.setState({ rqErr: 'That mobile number doesn’t look right. Use 11 digits starting with 09, or +63 9XX XXX XXXX, or your @Instagram handle.' }); } this.setState({ rqErr: '', rqDone: true }); },
       rqCopy: () => { try { navigator.clipboard.writeText(rqText); } catch (e) {} },
       rqMessenger: 'https://m.me/futboli.ph?text=' + encodeURIComponent(rqText),
       rqMail: 'mailto:futboliph@gmail.com?subject=' + encodeURIComponent('Special jersey request') + '&body=' + encodeURIComponent(rqText),
@@ -724,7 +726,8 @@ class Component extends DCLogic {
       isShop: s.view === 'shop', isCheckout: s.view === 'checkout', isPay: s.view === 'pay',
       ...this.onhandVals(open),
       cartCount: s.cart.reduce((a, c) => a + c.qty, 0),
-      openCart: () => this.setState({ cartOpen: true }), closeCart: () => this.setState({ cartOpen: false }),
+      addedMsg: s.added || false,
+      openCart: () => this.setState({ cartOpen: true, added: '' }), closeCart: () => this.setState({ cartOpen: false }),
       cartOpen: s.cartOpen, cartItems, cartEmpty: s.cart.length === 0, cartHas: s.cart.length > 0,
       subtotal: peso(sub), feeLabel, feeValue, total2: feeKnown ? peso(totalN) : peso(totalN) + ' + shipping',
       toCheckout: () => { this.setState({ view: 'checkout', cartOpen: false, err: '' }); this.scrollTop(); },
@@ -736,6 +739,7 @@ class Component extends DCLogic {
       placeOrder: () => {
         if (!s.cart.length) return this.setState({ err: 'Your cart is empty.' });
         if (!s.fname.trim() || !s.phone.trim() || !s.email.trim()) return this.setState({ err: 'Please add your name, mobile number and email.' });
+        if (!phPhone(s.phone)) return this.setState({ err: 'Please enter a valid Philippine mobile number: 11 digits starting with 09 (like 0917 123 4567), or +63 9XX XXX XXXX.' });
         if (ship && !s.address.trim()) return this.setState({ err: 'Please add your delivery address.' });
         const d = new Date();
         const no = 'FTB-' + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
