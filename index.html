@@ -60,15 +60,15 @@ details summary{cursor:pointer}
 <svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.13; pointer-events: none"><defs><pattern id="xmasHero" width="280" height="280" patternUnits="userSpaceOnUse"><g transform="translate(70 110)"><circle r="32" fill="#FFFFFF" stroke="#1A1213" stroke-width="3"></circle><path d="M0 -12 L11.4 -3.7 7 9.7 -7 9.7 -11.4 -3.7Z" fill="#1A1213"></path><path d="M0 -12V-31M11.4 -3.7 30 -10M7 9.7 18 26M-7 9.7 -18 26M-11.4 -3.7 -30 -10" stroke="#1A1213" stroke-width="2.5"></path><path d="M-27 -24 C-22 -62 18 -70 44 -48 L28 -26Z" fill="#D7263D"></path><rect x="-33" y="-30" width="66" height="14" rx="7" fill="#FFFFFF"></rect><circle cx="46" cy="-48" r="8" fill="#FFFFFF"></circle></g><g transform="translate(200 60) rotate(-20)" stroke="#2E7D4F" stroke-width="3" stroke-linecap="round"><path d="M0 0V60"></path><path d="M0 10l-14 -10M0 10l14 -10M0 24l-16 -10M0 24l16 -10M0 38l-16 -10M0 38l16 -10M0 52l-14 -10M0 52l14 -10"></path><circle cx="-3" cy="62" r="5" fill="#D7263D" stroke="none"></circle><circle cx="6" cy="66" r="5" fill="#D7263D" stroke="none"></circle></g><g transform="translate(210 210)"><path d="M0 -40V-16" stroke="#FFC23D" stroke-width="1.5"></path><rect x="-5" y="-18" width="10" height="6" fill="#C9A23A"></rect><circle r="14" fill="#FFC23D"></circle></g><path d="M130 240l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#FFC23D"></path></pattern></defs><rect width="100%" height="100%" fill="url(#xmasHero)"></rect></svg>
 <div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 48px 24px 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
 <div style="flex: 999 1 520px; min-width: 0">
-<p style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: #FFC23D">PRICES YOU’LL LOVE · 12.12 CHRISTMAS DROP</p>
+<p style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: #FFC23D">NEXT POP-UP · ARTEHCO CAFE, DASMA · DEC 18–20</p>
 <img src="assets/b0cbb5ea1b309ebdd8d2bef69599f3c9.png" alt="FUTBOLI Christmas logo: the FUTBOLI wordmark with Christmas lights, a football and an F1 car" style="width: 100%; max-width: 520px; height: auto; display: block; margin: 0 0 8px -8px">
 <h1 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 900; font-style: italic; font-size: clamp(44px, 6vw, 84px); line-height: 0.95; letter-spacing: -0.01em; text-transform: uppercase">Give the<br>beautiful game.</h1>
 <p style="margin: 24px 0 0; font-size: 19px; line-height: 1.55; max-width: 560px; color: #FBEDEE">Kits available on-hand and for pre-order: this season’s club and national team kits, retro classics, collabs, women’s cropped kits and F1 merchandise. Fan version starts at ₱850.</p>
 <div style="margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
-<sc-if value="{{cdLive}}" hint-placeholder-val="{{false}}"><span style="background: #FFC23D; color: #1A1213; font-weight: 800; font-size: 16px; padding: 12px 18px; border-radius: 12px">The 12.12 drop is live</span></sc-if>
+<sc-if value="{{cdLive}}" hint-placeholder-val="{{false}}"><a href="#popups" style="background: #FFC23D; color: #1A1213; text-decoration: none; font-weight: 800; font-size: 16px; padding: 12px 18px; border-radius: 12px">We’re at Artehco Cafe, Dasma until Dec 20</a></sc-if>
 <sc-if value="{{cdSoon}}" hint-placeholder-val="{{true}}">
-<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #FFC23D; width: 100%">12.12 DEALS DROP IN</span>
-<div role="timer" aria-label="Time left until the 12.12 drop: {{cdLabel}}" style="display: flex; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #FFC23D; width: 100%">POP-UP AT ARTEHCO CAFE STARTS IN</span>
+<div role="timer" aria-label="Time left until the Artehco Cafe pop-up: {{cdLabel}}" style="display: flex; gap: 10px">
 <sc-for list="{{cd}}" as="u" hint-placeholder-count="4"><div style="min-width: 70px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.25); border-radius: 12px; padding: 10px 8px; text-align: center"><div style="font-family: Archivo, Inter, sans-serif; font-weight: 900; font-style: italic; font-size: 32px; line-height: 1">{{u.v}}</div><div style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #F2C9CC; margin-top: 4px">{{u.l}}</div></div></sc-for>
 </div>
 </sc-if>
@@ -89,14 +89,15 @@ details summary{cursor:pointer}
 
 <section id="popups" style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 8px; scroll-margin-top: 80px">
 <div style="background: #5A0508; color: #FFFFFF; border-radius: 24px; overflow: hidden; display: flex; flex-wrap: wrap; align-items: stretch">
-<img src="assets/03a3314e7e47cc8fec24cfe4cc768e6c.jpg" alt="FUTBOLI at EVIA Lifestyle Center poster: December 11 to 13, 2026, 2nd floor beside AllToys, 10am to 10pm daily" style="flex: 1 1 380px; min-width: 0; width: 100%; max-height: 460px; object-fit: cover; display: block">
+<img src="assets/96e86d2baab78e05949f58b71b126797.jpg" alt="FUTBOLI pop-up at Artehco Cafe poster: December 18 to 20, Friday to Sunday, Artehco Cafe in Dasma. Kits, F1 merch and kape" style="flex: 1 1 380px; min-width: 0; width: 100%; max-height: 520px; object-fit: cover; object-position: center; display: block">
 <div style="flex: 999 1 380px; min-width: 0; padding: 36px; display: flex; flex-direction: column; justify-content: center; gap: 12px">
 <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; color: #FFC23D">NEXT POP-UP · CATCH US IN PERSON</p>
-<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 900; font-style: italic; font-size: clamp(34px, 4vw, 48px); line-height: 1.02; text-transform: uppercase">FUTBOLI at EVIA Lifestyle Center</h2>
-<p style="margin: 0; font-size: 22px; font-weight: 800">December 11–13, 2026</p>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #FBEDEE">2nd floor, beside AllToys · 10am–10pm daily. Try on sizes, see the kits up close and claim your pre-orders.</p>
+<h2 style="margin: 0; font-family: Archivo, Inter, sans-serif; font-weight: 900; font-style: italic; font-size: clamp(34px, 4vw, 48px); line-height: 1.02; text-transform: uppercase">FUTBOLI at Artehco Cafe</h2>
+<p style="margin: 0; font-size: 22px; font-weight: 800">December 18–20, 2026 · Fri–Sun</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #FBEDEE">Artehco Cafe, Malihan St., Dasmariñas City, Cavite. A Christmas pop-up with football kits, F1 merch and kape in one cozy art cafe. Try on sizes, see the kits up close and claim your pre-orders. Store hours will be posted on our Instagram.</p>
+<p style="margin: 0; font-size: 13px; color: #F2C9CC">Thank you to everyone who visited us at EVIA Lifestyle Center, Dec 11–13!</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
-<a href="https://www.google.com/maps/search/?api=1&amp;query=EVIA+Lifestyle+Center" target="_blank" rel="noopener" style="background: #FFC23D; color: #1A1213; text-decoration: none; font-weight: 700; font-size: 15px; padding: 14px 22px; border-radius: 999px">Get directions</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Artehco+Malihan+St+Dasmari%C3%B1as+Cavite" target="_blank" rel="noopener" style="background: #FFC23D; color: #1A1213; text-decoration: none; font-weight: 700; font-size: 15px; padding: 14px 22px; border-radius: 999px">Get directions</a>
 <a href="https://www.instagram.com/futbolikitsph/" style="background: #FFFFFF; color: #7A1218; text-decoration: none; font-weight: 700; font-size: 15px; padding: 14px 22px; border-radius: 999px">Follow @futbolikitsph</a>
 </div>
 </div>
@@ -140,7 +141,7 @@ details summary{cursor:pointer}
 </div>
 <div style="flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: 12px">
 <a href="#catalog" style="background: #FFC23D; color: #1A1213; text-decoration: none; font-weight: 700; font-size: 16px; padding: 16px 26px; border-radius: 999px">Shop gifts</a>
-<a href="https://instagram.com/futbolikitsph" style="border: 2px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px; padding: 14px 24px; border-radius: 999px">12.12 deals on Instagram</a>
+<a href="https://instagram.com/futbolikitsph" style="border: 2px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px; padding: 14px 24px; border-radius: 999px">Christmas deals on Instagram</a>
 </div>
 </div>
 </section>
@@ -650,7 +651,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const s = this.state;
-    const left = Math.max(0, Date.UTC(2026, 11, 11, 16, 0, 0) - (s.now || Date.now()));
+    const left = Math.max(0, Date.UTC(2026, 11, 17, 16, 0, 0) - (s.now || Date.now()));
     const cdD = Math.floor(left / 864e5), cdH = Math.floor(left / 36e5) % 24, cdM = Math.floor(left / 6e4) % 60, cdS = Math.floor(left / 1e3) % 60;
     const two = (n) => String(n).padStart(2, '0');
     const size = this.props.pageSize ?? 12;
@@ -720,7 +721,7 @@ class Component extends DCLogic {
       rqCopy: () => { try { navigator.clipboard.writeText(rqText); } catch (e) {} },
       rqMessenger: 'https://m.me/futboli.ph?text=' + encodeURIComponent(rqText),
       rqMail: 'mailto:futboliph@gmail.com?subject=' + encodeURIComponent('Special jersey request') + '&body=' + encodeURIComponent(rqText),
-      cdLive: left === 0, cdSoon: left > 0,
+      cdLive: left === 0 && (s.now || Date.now()) < Date.UTC(2026, 11, 20, 16, 0, 0), cdSoon: left > 0,
       cd: [[cdD, 'DAYS'], [two(cdH), 'HRS'], [two(cdM), 'MIN'], [two(cdS), 'SEC']].map((x) => ({ v: x[0], l: x[1] })),
       cdLabel: cdD + ' days ' + cdH + ' hours ' + cdM + ' minutes',
       isShop: s.view === 'shop', isCheckout: s.view === 'checkout', isPay: s.view === 'pay',
