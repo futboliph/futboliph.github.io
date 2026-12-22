@@ -533,6 +533,7 @@ const LOOKS = [['#7A1218','#FFFFFF','#F3E6E6'],['#FFFFFF','#1A1213','#E9E4E3'],[
 const peso = (n) => '₱' + n.toLocaleString('en-US');
 const num = (s) => parseInt(String(s).replace(/[^\d]/g, ''), 10) || 0;
 const BIG = ['3XL', '4XL', '5XL'];
+const kitSlug = (n) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/×/g, 'x').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const RQ = [['name', 'Your name', 'Juan Dela Cruz'], ['contact', 'Mobile or Instagram', '09XX XXX XXXX or @handle'], ['kit', 'Jersey you want', 'e.g. Arsenal 25/26 away, player version'], ['size', 'Size', 'e.g. L'], ['qty', 'Quantity', '1']];
 const FLAKES = Array.from({ length: 46 }, (_, i) => { const r = (n) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1; const sz = 3 + Math.round(r(1) * 5); return { style: 'left: ' + (r(2) * 100).toFixed(1) + '%; width: ' + sz + 'px; height: ' + sz + 'px; opacity: ' + (0.35 + r(3) * 0.5).toFixed(2) + '; animation-duration: ' + (9 + r(4) * 10).toFixed(1) + 's; animation-delay: -' + (r(5) * 18).toFixed(1) + 's; box-shadow: 0 0 2px rgba(0,0,0,0.25);' }; });
 const OH_KEY = '39faff8dec2c5af0ff5a5869b7834a708a6c2e805da58eb8972041877ffadc2b';
@@ -562,7 +563,13 @@ class Component extends DCLogic {
     if (s.notes) lines.push('Notes: ' + s.notes);
     return lines.join('\n');
   }
-  componentDidMount() { this.tick = setInterval(() => this.setState({ now: Date.now() }), 1000); }
+  componentDidMount() {
+    this.tick = setInterval(() => this.setState({ now: Date.now() }), 1000);
+    // Ad links: ?kit=mexico-26-27-home-kit opens that kit's order pop-up. An unknown kit just shows the shop.
+    const want = new URLSearchParams(location.search).get('kit');
+    const at = want ? KITS.findIndex((k) => kitSlug(k.n) === want.toLowerCase()) : -1;
+    if (at >= 0) this.setState({ sel: at });
+  }
   componentWillUnmount() { clearInterval(this.tick); clearTimeout(this.addedT); if (this.ohUnsub) this.ohUnsub(); }
   async initOnhand() {
     try {
