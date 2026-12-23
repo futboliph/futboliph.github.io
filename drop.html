@@ -34,6 +34,8 @@ footer{padding:28px 4px 0;font-size:13px;color:#F1D9DA;text-align:center}
 #shop{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--gold);color:#1A1213;font-weight:700;font-size:18px;white-space:nowrap;padding:15px 24px;border-radius:14px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 a:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 #shop:focus-visible{outline-color:#fff}
+li:last-child{grid-column:span 2}
+li:last-child img{aspect-ratio:1.55/1;object-fit:contain}
 @media(min-width:760px){ul{grid-template-columns:repeat(4,minmax(0,1fr))}li:first-child{grid-row:span 2}}
 @media(prefers-reduced-motion:reduce){li a{transition:none}}
 </style>
@@ -55,31 +57,16 @@ a:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 {
 // Where a tapped kit goes. The shop reads ?kit= and opens that kit's order pop-up.
 const SHOP = './';
-// [name exactly as in the shop, photo]. The first one is the big card.
+// [name exactly as in the shop, photo]. The first is the big card, the last is the wide one.
 const KITS = [
-["Real Madrid 12/13 Retro Kit", "assets/7eaa00fc1d9d32cd25c15cc73350753f.jpg"],
-["Mexico 26/27 Home Kit", "assets/fa8915247aef0d42f0d95aaf2977bcf5.jpg"],
-["FC Barcelona 26/27 Pink Aurora Kit", "assets/c5f5999ab4133525e8554c9f594c8285.jpg"],
-["USA 26/27 Home Kit", "assets/98ba04e4b99dd25bc1a6d4d7b6b84397.jpg"],
-["Sweden 26/27 Away Kit", "assets/99dc2647be14cb41a70d7402bcf44a5e.jpg"],
-["Inter Miami Away Kids Set", "assets/9a8912c413bd5f9f149a3315c1fe795e.jpg"],
-["Real Madrid Away Kids Set", "assets/cb58d5e640ca27b85545d6581c8fbadf.jpg"],
-["FC Bayern München 26/27 3rd Kit", "assets/d35e5963248d7297dc927c532fdd2355.jpg"],
-["AC Milan 26/27 3rd Kit", "assets/e84da791fc86752c752b422b4e3eab70.jpg"],
-["Juventus 15/16 Away Kit", "assets/8a30d70a924c7da0806cbada8c48b50e.jpg"],
-["Como 1907 26/27 Home Kit", "assets/9d3ca657b0ad40abffca661ad8a7128e.jpg"],
-["France Home Kids Set", "assets/f167d89e9ce89d4c3f58db3461fe9aeb.jpg"],
-["Norway Home Kids Set", "assets/fd2e89baf397ea2eef54e6680fb64fc1.jpg"],
-["FC Barcelona 17/18 Home Kit", "assets/cbb1670df922ddfe5aa5b38e3095853d.jpg"],
-["Manchester United 01/02 Retro Kit", "assets/c6c9a53070680b9c88869fa3a5bb30a6.jpg"],
-["England Away Kids Set", "assets/b9d91e1b96e40eeb8021f879955698fe.jpg"],
-["Japan Away Kids Set", "assets/80cbded4b683f76d5c66d3cd9699ae43.jpg"],
+["FC Barcelona × Olivia Rodrigo 26/27 Home Kit", "assets/b1e6b565f74b897e47fa76607714ec7d.jpg"],
+["FC Barcelona 26/27 Away Kit", "assets/f11d8057ef8dcfe2257dcb54963166d3.jpg"],
+["Spain 26/27 Away Kit", "assets/fcc82d6d332c90ede900deae01b78fc9.jpg"],
+["Inter Miami 26/27 Third Kit", "assets/70c57a9499fbb346a9fb5cae4fa314ac.jpg"],
 ["FC Barcelona × Cactus Jack", "assets/3a8200ce9c2341f09263ae2fd24c520d.jpg"],
-["Aston Villa 25/26 Away Kit", "assets/5f546e147658edbca1d81f2533cf6701.jpg"],
-["Real Madrid 24/25 Home Kids Set", "assets/2461e41e10a28b54932c439def40134f.jpg"],
-["Belgium 26/27 Home Kit", "assets/8b670052df706f1a212b154075be360b.jpg"],
-["Real Madrid 99/00 Retro Away Kit", "assets/4ca001dcef3b09dd49af0429b17458a2.jpg"],
-["Italy 26/27 Home Kit", "assets/4320a65c3b9a7c74035793ddc0105b5f.jpg"]
+["Brazil 26/27 Home Women’s Cropped", "assets/187232a68ddbfe22308b5270874c80e2.jpg"],
+["FC Bayern München 26/27 Home Kit", "assets/48a68cc08d13bb66c7b8c1a5aa4321d6.jpg"],
+["Real Madrid 26/27 Away Kit", "assets/48387bb7dc9344b65b2b9186056ee638.jpg"]
 ];
 const slug = (n) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/×/g, 'x').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const wall = document.getElementById('wall');
