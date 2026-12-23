@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUTBOLI kit wall</title>
+<meta name="claude:search" content="A moving wall of football jerseys in the style of an Instagram Story ad. People drag or scroll the wall, tap any kit and land on that kit's order pop-up in the shop. Deep maroon with white jersey cards.">
+<meta name="description" content="Drag the wall, tap a kit, order it. Football jerseys from FUTBOLI PH.">
+<meta name="theme-color" content="#4A0B12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,900&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--maroon:#4A0B12;--deep:#2B0509;--gold:#FFC23D}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--maroon);color:#fff;font:500 16px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+#wall{height:100%;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(var(--maroon),#7A1218 45%,var(--deep)) fixed;cursor:grab;scrollbar-width:none}
+#wall::-webkit-scrollbar{display:none}
+#wall.drag{cursor:grabbing;user-select:none}
+.in{max-width:1000px;margin:0 auto;padding:18px 16px 130px}
+header{text-align:center;padding-bottom:16px}
+header img{width:min(230px,60vw);height:auto;display:block;margin:0 auto 8px}
+h1{margin:0;font:italic 900 clamp(24px,6.6vw,40px)/1.05 Archivo,Inter,sans-serif;text-wrap:balance}
+header p{margin:6px 0 0}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+li:first-child{grid-column:span 2}
+li a{display:flex;flex-direction:column;height:100%;background:#fff;color:#1A1213;border-radius:16px;overflow:hidden;text-decoration:none;-webkit-tap-highlight-color:transparent;-webkit-user-drag:none;transition:transform .18s}
+li a:active{transform:scale(.96)}
+li img{display:block;width:100%;height:auto;aspect-ratio:1/1.13;object-fit:cover;object-position:top;pointer-events:none}
+li:first-child img{aspect-ratio:1/1.05}
+li span{padding:8px 12px 12px;font-size:14px;font-weight:700;line-height:1.25}
+li:first-child span{font-size:18px;padding:10px 16px 16px}
+footer{padding:28px 4px 0;font-size:13px;color:#F1D9DA;text-align:center}
+#shop{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--gold);color:#1A1213;font-weight:700;font-size:18px;white-space:nowrap;padding:15px 24px;border-radius:14px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+a:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+#shop:focus-visible{outline-color:#fff}
+li:last-child{grid-column:span 2}
+li:last-child img{aspect-ratio:1.55/1;object-fit:contain}
+@media(min-width:760px){ul{grid-template-columns:repeat(4,minmax(0,1fr))}li:first-child{grid-row:span 2}}
+@media(prefers-reduced-motion:reduce){li a{transition:none}}
+</style>
+</head>
+<body>
+<div id="wall" tabindex="-1">
+<div class="in">
+<header>
+<img src="assets/wall-logo.webp" alt="FUTBOLI" draggable="false">
+<h1>Drag the wall. Tap your kit.</h1>
+<p id="promo" hidden>Buy 2, 3 or 4 and get ₱100, ₱200 or ₱300 off until Dec 31.</p>
+</header>
+<ul id="kits"></ul>
+<footer>FUTBOLI is not affiliated or associated with any brands mentioned or posted. All brands, product names, copyrights, and trademarks belong to their respective owners.</footer>
+</div>
+</div>
+<a id="shop" href="./"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.500 1.500"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.500-1.500"/></svg>Tap to shop all kits</a>
+<script>
+{
+// Where a tapped kit goes. The shop reads ?kit= and opens that kit's order pop-up.
+const SHOP = './';
+// [name exactly as in the shop, photo]. The first is the big card, the last is the wide one.
+const KITS = [
+["FC Barcelona × Olivia Rodrigo 26/27 Home Kit", "assets/b1e6b565f74b897e47fa76607714ec7d.jpg"],
+["FC Barcelona 26/27 Away Kit", "assets/f11d8057ef8dcfe2257dcb54963166d3.jpg"],
+["Spain 26/27 Away Kit", "assets/fcc82d6d332c90ede900deae01b78fc9.jpg"],
+["Inter Miami 26/27 Third Kit", "assets/70c57a9499fbb346a9fb5cae4fa314ac.jpg"],
+["FC Barcelona × Cactus Jack", "assets/3a8200ce9c2341f09263ae2fd24c520d.jpg"],
+["Brazil 26/27 Home Women’s Cropped", "assets/187232a68ddbfe22308b5270874c80e2.jpg"],
+["FC Bayern München 26/27 Home Kit", "assets/48a68cc08d13bb66c7b8c1a5aa4321d6.jpg"],
+["Real Madrid 26/27 Away Kit", "assets/48387bb7dc9344b65b2b9186056ee638.jpg"]
+];
+const slug = (n) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/×/g, 'x').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const wall = document.getElementById('wall');
+document.getElementById('kits').innerHTML = KITS.map(([n, img], i) =>
+  `<li><a href="${SHOP}?kit=${slug(n)}" draggable="false"><img src="${img}" alt="" width="720" height="814" draggable="false"${i > 6 ? ' loading="lazy"' : ''}><span>${n}</span></a></li>`).join('');
+document.getElementById('promo').hidden = Date.now() >= Date.UTC(2026, 11, 31, 16);
+
+// The wall drifts by itself, stops the moment someone touches it, and drifts again after a rest.
+let pos = 0, last = 0, rest = performance.now() + 1200;
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const hold = (ms) => { rest = performance.now() + ms; };
+const drift = (t) => {
+  const dt = Math.min(50, t - last); last = t;
+  if (t < rest || still.matches || wall.contains(document.activeElement) && document.activeElement !== wall) pos = wall.scrollTop;
+  else { pos += dt * 0.055; wall.scrollTop = pos; }
+  requestAnimationFrame(drift);
+};
+requestAnimationFrame(drift);
+for (const e of ['touchstart', 'touchmove', 'touchend', 'wheel', 'keydown']) addEventListener(e, () => hold(5000), { passive: true });
+
+// Phones scroll natively. This adds drag and throw for a mouse.
+let down = null, moved = false, v = 0;
+wall.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button) return; down = { y: e.clientY, top: wall.scrollTop, t: e.timeStamp }; moved = false; v = 0; hold(1e9); });
+addEventListener('pointermove', (e) => {
+  if (!down) return;
+  const top = down.top - (e.clientY - down.y);
+  if (Math.abs(e.clientY - down.y) > 6) { moved = true; wall.classList.add('drag'); }
+  if (moved) { v = (top - wall.scrollTop) / Math.max(1, e.timeStamp - down.t); down.t = e.timeStamp; wall.scrollTop = top; }
+});
+const up = (e) => {
+  if (!down) return;
+  const idle = e.timeStamp - down.t > 80; down = null; wall.classList.remove('drag'); hold(5000);
+  if (!moved || idle || still.matches) return;
+  let y = wall.scrollTop, t0 = performance.now();
+  const glide = (t) => { if (down || Math.abs(v) < .02) return; const dt = t - t0; t0 = t; y += v * dt; v *= Math.exp(-dt / 300); wall.scrollTop = y; requestAnimationFrame(glide); };
+  requestAnimationFrame(glide);
+};
+addEventListener('pointerup', up); addEventListener('pointercancel', up);
+wall.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+}
+</script>
+</body>
+</html>
