@@ -96,7 +96,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--tagink);padding:8px 0
 </div>
 <p id="err" class="err" role="alert" hidden></p><p id="ok" class="ok" role="status" hidden></p>
 </section>
-<p class="foot"><a href="index.html" style="color:inherit;font-weight:700">← Back to the FUTBOLI store</a><br>Order through Instagram <a href="https://www.instagram.com/futbolikitsph/" style="color:inherit">@futbolikitsph</a> or at the pop-up. Prices follow the FUTBOLI price list.</p>
+<p class="foot"><a href="index.html" style="color:inherit;font-weight:700">← Back to the FUTBOLI store</a><br>Order through Instagram <a href="https://www.instagram.com/futbolikitsbackup/" style="color:inherit">@futbolikitsbackup</a> (temporary chat account) or at the pop-up. Prices follow the FUTBOLI price list.</p>
 </div></main>
 <script src="config.js"></script>
 <script>
@@ -116,7 +116,7 @@ const clean = (list) => (Array.isArray(list) ? list : []).map((v) => ({ id: Stri
 const stamp = () => { $('liveTxt').textContent = 'Live · updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); };
 
 async function load() {
-  if (!API) { $('liveTxt').textContent = 'Not connected yet'; $('msg').textContent = 'Live stock isn’t connected yet. Message us on Instagram @futbolikitsph to ask what’s on hand.'; show($('msg'), true); return; }
+  if (!API) { $('liveTxt').textContent = 'Not connected yet'; $('msg').textContent = 'Live stock isn’t connected yet. Message us on Instagram @futbolikitsbackup (temporary chat account) to ask what’s on hand.'; show($('msg'), true); return; }
   if (busy) return;
   try {
     const r = await fetch(API + '?action=list&t=' + Date.now());
