@@ -59,7 +59,10 @@ details summary{cursor:pointer}
 .card{background:#FFFFFF;border:1px solid #EADFDE;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative}
 .card .ph{font:inherit;display:block;width:100%;border:0;padding:0;background:#FFFFFF;cursor:pointer;position:relative}
 .card .ph:focus-visible{outline-offset:-4px;box-shadow:none}
-.card .ph{overflow:hidden}.card img{transform:scale(1.16);display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#FFFFFF}
+.card .ph{display:grid;aspect-ratio:3/2;overflow:hidden}.card .duo{grid-template-columns:1fr 1fr}
+.card .ph>span{display:block;position:relative;overflow:hidden;min-width:0}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(1.16)}
+.card .worn{object-fit:cover;object-position:50% 30%;transform:none;background:#EADFDE}
 .card .tx{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card h3{margin:0;font-size:14.5px;font-weight:700;line-height:1.3;flex:1}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -68,7 +71,7 @@ details summary{cursor:pointer}
 .btn{font:inherit;background:#7A1218;color:#FFFFFF;border:2px solid #7A1218;font-size:14px;font-weight:700;min-height:44px;padding:0 16px;border-radius:12px;cursor:pointer;white-space:nowrap}
 .btn:hover{background:#4A080C;border-color:#4A080C}
 .btn.line{background:#FFFFFF;color:#7A1218}.btn.line:hover{background:#F3E6E6;color:#7A1218;border-color:#7A1218}
-.tag{position:absolute;top:10px;left:10px;background:#1A1213;color:#FFFFFF;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;pointer-events:none}
+.tag{font-size:12.5px;font-weight:600;color:#5E5152;margin-top:-4px}
 .buyers{margin-top:36px}.buyers h2{font-size:28px}.buyers .top-h{justify-content:space-between;margin-bottom:10px}.buyers a{font-size:14px;font-weight:700;padding:10px 0}
 .strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}
 .strip img{flex:0 0 138px;width:138px;height:215px;object-fit:cover;object-position:50% 65%;border-radius:12px;scroll-snap-align:start;background:#EADFDE}
@@ -98,7 +101,7 @@ details summary{cursor:pointer}
 .m-desc{display:none}
 .kits{padding:12px 12px 40px}.kits h2{font-size:30px}.top-h{margin-bottom:10px}.sub{font-size:14px}
 .grid,.top{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.card .tx{padding:8px 10px 10px;gap:6px}.card h3{font-size:13.5px}.price{font-size:17px}
+.card .ph{aspect-ratio:5/4}.card .tx{padding:8px 10px 10px;gap:6px}.card h3{font-size:13.5px}.price{font-size:17px}
 .row{flex-direction:column;align-items:stretch}
 .buyers{margin-top:28px}.buyers h2{font-size:24px}.find{margin-top:28px}.find label{flex:1 1 100%}
 .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-12px;padding:4px 12px}
@@ -175,7 +178,7 @@ details summary{cursor:pointer}
 <div class="grid top">
 <sc-for list="{{top8}}" as="k">
 <article class="card">
-<button type="button" class="ph" onClick="{{k.open}}" tabindex="-1" aria-hidden="true"><img src="{{k.img}}" alt=""></button>
+<button type="button" class="{{k.ph}}" onClick="{{k.open}}" tabindex="-1" aria-hidden="true"><span><img src="{{k.img}}" alt=""></span><sc-if value="{{k.worn}}"><span><img class="worn" src="{{k.worn}}" alt=""></span></sc-if></button>
 <div class="tx"><h3>{{k.n}}</h3>
 <div class="row"><span class="price"><small>from </small>{{k.from}}</span><button type="button" class="btn" onClick="{{k.open}}" aria-label="Buy now: {{k.n}}">Buy now</button></div></div>
 </article>
@@ -204,8 +207,8 @@ details summary{cursor:pointer}
 <div class="grid more">
 <sc-for list="{{kits}}" as="k">
 <article class="card">
-<button type="button" class="ph" onClick="{{k.open}}" tabindex="-1" aria-hidden="true"><img src="{{k.img}}" alt="" loading="lazy"><sc-if value="{{k.pv}}"><span class="tag">Player version</span></sc-if></button>
-<div class="tx"><h3>{{k.n}}</h3>
+<button type="button" class="{{k.ph}}" onClick="{{k.open}}" tabindex="-1" aria-hidden="true"><span><img src="{{k.img}}" alt="" loading="lazy"></span><sc-if value="{{k.worn}}"><span><img class="worn" src="{{k.worn}}" alt="" loading="lazy"></span></sc-if></button>
+<div class="tx"><h3>{{k.n}}</h3><sc-if value="{{k.pv}}"><span class="tag">Player version available</span></sc-if>
 <div class="row"><span class="price"><small>from </small>{{k.from}}</span><button type="button" class="btn" onClick="{{k.open}}" aria-label="Buy now: {{k.n}}">Buy now</button></div></div>
 </article>
 </sc-for>
@@ -766,7 +769,7 @@ class Component extends DCLogic {
       strip: FANS.slice(0, 16).map((src) => ({ src, alt: 'FUTBOLI buyer holding their kit' })), trust: FANS.slice(0, 4).map((src) => ({ src, alt: 'FUTBOLI buyer holding their kit' })),
       fans: (s.fansAll ? FANS : FANS.slice(0, 12)).map((src, n) => ({ src, alt: 'FUTBOLI buyer with their order, photo ' + (n + 1) + ' of ' + FANS.length })), fanCount: FANS.length, fansMore: FANS.length > 12, fansAll: !!s.fansAll, fansLabel: s.fansAll ? 'Show fewer photos' : 'See all ' + FANS.length + ' buyer photos', fansToggle: () => this.setState({ fansAll: !s.fansAll }),
       total: KITS.length,
-      top8: TOP.map((n) => KITS.findIndex((x) => x.n === n)).filter((i) => i >= 0).map((i) => ({ n: KITS[i].n, img: KITS[i].i, from: peso(KITS[i].f), open: () => open(i) })),
+      top8: TOP.map((n) => KITS.findIndex((x) => x.n === n)).filter((i) => i >= 0).map((i) => ({ n: KITS[i].n, img: KITS[i].i, worn: KITS[i].i2 || false, ph: KITS[i].i2 ? 'ph duo' : 'ph', from: peso(KITS[i].f), open: () => open(i) })),
       introCls: s.menu ? 'intro open' : 'intro', menuOpen: s.menu ? 'true' : 'false', openMenu: () => { this.setState({ menu: true }); setTimeout(() => { const b = document.querySelector('.close'); if (b) b.focus(); }, 60); }, closeMenu: () => this.setState({ menu: false }),
       rqFields: RQ.map((f) => ({ id: 'rq-' + f[0], label: f[1], ph: f[2], value: s['rq_' + f[0]] || '', set: (e) => this.setState({ ['rq_' + f[0]]: e.target.value, rqDone: false }) })),
       rqNotes: s.rq_notes || '', rqSetNotes: (e) => this.setState({ rq_notes: e.target.value, rqDone: false }),
@@ -830,7 +833,7 @@ class Component extends DCLogic {
         const i = KITS.indexOf(x);
         const lk = LOOKS[i % LOOKS.length];
         const notes = [x.sn, x.x].filter(Boolean).join(' · ');
-        return { n: x.n, cat: x.c.toUpperCase(), l: x.l, pv: x.pv, s: x.s, from: peso(x.f), img: x.i || false, noImg: !x.i, p: x.p.map((p) => ({ label: p[0].replace('With Player name', 'With player name'), price: p[1] })), note: notes || false, shirt: lk[0], trim: lk[1], bg: 'background: ' + lk[2] + ';', num: String((i * 7) % 23 + 1), open: () => open(i) };
+        return { n: x.n, cat: x.c.toUpperCase(), l: x.l, pv: x.pv, s: x.s, from: peso(x.f), img: x.i || false, worn: x.i2 || false, ph: x.i2 ? 'ph duo' : 'ph', noImg: !x.i, p: x.p.map((p) => ({ label: p[0].replace('With Player name', 'With player name'), price: p[1] })), note: notes || false, shirt: lk[0], trim: lk[1], bg: 'background: ' + lk[2] + ';', num: String((i * 7) % 23 + 1), open: () => open(i) };
       })
     };
   }
