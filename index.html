@@ -37,10 +37,9 @@ details summary{cursor:pointer}
 .intro dt{color:#FBEDEE}.intro dd{margin:0;font-weight:700}
 .cta{display:inline-block;margin-top:18px;border:2px solid #FFFFFF;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:15px;padding:11px 20px;border-radius:999px}
 .cta:hover{background:#FFFFFF;color:#7A1218}
-.pics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
-.pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block;box-shadow:0 10px 24px rgba(0,0,0,.3)}
-.pics img:nth-child(1){transform:rotate(-3deg)}.pics img:nth-child(2){transform:rotate(3deg)}
-.pics img:nth-child(3){grid-column:1/span 2;aspect-ratio:16/9;margin-top:4px}
+.team{margin:22px 0 0}
+.team img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.team figcaption{margin-top:12px;font-size:14px;line-height:1.45;color:#FBEDEE}.team strong{display:block;font-size:16px;color:#FFFFFF}
 .kits{padding:20px 28px 56px;max-width:1500px;box-sizing:border-box;width:100%;margin:0 auto}
 .kits h2{margin:0;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;line-height:1.1;text-transform:uppercase}
 .sub{margin:0;font-size:15px;color:#5E5152}
@@ -141,11 +140,10 @@ details summary{cursor:pointer}
 <a href="#request" onClick="{{closeMenu}}">Request a kit</a>
 <a href="onhand.html">On-hand jerseys</a>
 </div>
-<div class="pics">
-<img src="assets/8ea92423086b1fb8bdbd38dc0a91e9a1.jpg" alt="Real Madrid kit with BELLINGHAM 5 print">
-<img src="assets/og-messi.jpg" alt="Inter Miami kit with MESSI 10 print">
-<img src="assets/b19d22894915c48ec8939a7bf0e4d6fa.jpg" alt="The FUTBOLI team at a pop-up booth">
-</div>
+<figure class="team">
+<img src="assets/b19d22894915c48ec8939a7bf0e4d6fa.jpg" alt="The FUTBOLI team at their pop-up booth, beside a rack of jerseys">
+<figcaption><strong>Meet the FUTBOLI team</strong>The people behind your kits, at one of our pop-ups.</figcaption>
+</figure>
 </div>
 </aside>
 <button type="button" class="scrim" onClick="{{closeMenu}}" aria-label="Close menu" tabindex="-1"></button>
