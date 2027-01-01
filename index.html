@@ -577,7 +577,7 @@ const num = (s) => parseInt(String(s).replace(/[^\d]/g, ''), 10) || 0;
 const BIG = ['3XL', '4XL', '5XL'];
 const kitSlug = (n) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/×/g, 'x').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const RQ = [['name', 'Your name', 'Juan Dela Cruz'], ['contact', 'Mobile or Instagram', '09XX XXX XXXX or @handle'], ['kit', 'Jersey you want', 'e.g. Arsenal 25/26 away, player version'], ['size', 'Size', 'e.g. L'], ['qty', 'Quantity', '1']];
-const OH_KEY = '39faff8dec2c5af0ff5a5869b7834a708a6c2e805da58eb8972041877ffadc2b';
+const OH_KEY = '';
 const ON = 'background: #7A1218; color: #FFFFFF; border: 1.5px solid #7A1218;';
 const OFF = 'background: #FFFFFF; color: #1A1213; border: 1.5px solid #CDBDBC;';
 function phPhone(v) { const d = String(v || '').replace(/[\s().-]/g, ''); const m = d.match(/^(?:\+?63|0)(9\d{9})$/); if (!m) return ''; const n = '0' + m[1]; return n.slice(0, 4) + ' ' + n.slice(4, 7) + ' ' + n.slice(7); }
