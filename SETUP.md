@@ -13,13 +13,16 @@
 1. Go to sheets.new and name the sheet **FUTBOLI ON HAND**.
 2. In the sheet, open **Extensions → Apps Script**.
 3. Delete what's there and paste everything from `stock-script/Code.gs`.
-4. On the line `const START_PASSKEY = 'PUT-YOUR-PASSKEY-HERE';`, put your team passkey between the quotes.
+4. On the line `const START_PASSKEY = 'PUT-YOUR-PASSKEY-HERE';`, put your team passkey between the quotes. Use at least 8 characters, and a new one you have not used before. The script refuses changes until you replace the sample.
+   Only put it in Apps Script. Never save it in this repo, because the repo is public.
 5. Click **Deploy → New deployment**, then the gear icon → **Web app**.
    - Execute as: **Me**
    - Who has access: **Anyone**
 6. Click **Deploy**, allow the permissions it asks for, and copy the **Web app URL** (it ends in `/exec`).
 7. Open `config.js` in this repo, paste the URL between the quotes, and commit.
    Or send the URL to Claude and it will do it.
+
+After 15 wrong passkeys, staff changes pause for 15 minutes so nobody can keep guessing. Shoppers can still see stock, and you can still edit the sheet.
 
 The sheet gets an **ON HAND** tab. Staff can change counts on the site's On hand page with the passkey, or straight in the sheet.
 To change the passkey later, use **Change the passkey** on the On hand page while unlocked.

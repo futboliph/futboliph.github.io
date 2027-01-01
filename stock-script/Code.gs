@@ -4,6 +4,10 @@
  * Setup steps are in SETUP.md. Do not paste your passkey anywhere public.
  */
 const START_PASSKEY = 'PUT-YOUR-PASSKEY-HERE'; // only used the first time; change it from the site afterwards
+const PLACEHOLDER = 'PUT-YOUR-' + 'PASSKEY-HERE';
+const MIN_KEY = 8; // shortest passkey allowed
+const MAX_WRONG = 15; // wrong passkeys before staff changes pause
+const PAUSE_MS = 15 * 60 * 1000; // how long wrong tries are counted, and how long the pause lasts
 const SHEET_NAME = 'ON HAND';
 const HEAD = ['id', 'Jersey', 'Category', 'Size', 'Qty', 'Updated'];
 
@@ -32,9 +36,31 @@ function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).set
 function passkey_() {
   const p = PropertiesService.getScriptProperties();
   let k = p.getProperty('PASSKEY');
-  if (!k) { k = START_PASSKEY; p.setProperty('PASSKEY', k); }
+  if (!k) {
+    // The sample passkey is public, so it never unlocks anything.
+    if (START_PASSKEY === PLACEHOLDER || START_PASSKEY.trim().length < MIN_KEY) return '';
+    k = START_PASSKEY.trim(); p.setProperty('PASSKEY', k);
+  }
   return k;
 }
+// Returns '' when the passkey is right, or the reason it was refused. Call it while holding the script lock,
+// so many guesses sent at once are still counted one by one.
+function refuse_(key) {
+  const real = passkey_();
+  if (!real) return 'not_set';
+  const p = PropertiesService.getScriptProperties(), now = Date.now();
+  let w = { n: 0, from: now };
+  try { w = JSON.parse(p.getProperty('WRONG')) || w; } catch (x) { /* start a new count */ }
+  if (now - w.from > PAUSE_MS) w = { n: 0, from: now };
+  if (w.n >= MAX_WRONG) return 'locked';
+  if (String(key || '') === real) return '';
+  w.n++;
+  if (w.n >= MAX_WRONG) w.from = now;
+  p.setProperty('WRONG', JSON.stringify(w));
+  return 'bad_key';
+}
+// Text that starts with = + - or @ would run as a formula in the sheet, so those leading characters are dropped.
+function text_(v, max) { return String(v || '').replace(/^[\s=+\-@']+/, '').slice(0, max); }
 
 function doGet() {
   return out_({ ok: true, rows: rows_() });
@@ -43,32 +69,34 @@ function doGet() {
 function doPost(e) {
   let b;
   try { b = JSON.parse(e.postData.contents); } catch (x) { return out_({ ok: false, error: 'bad_request' }); }
-  if (!b || String(b.key || '') !== passkey_()) { Utilities.sleep(800); return out_({ ok: false, error: 'bad_key' }); }
+  if (!b) return out_({ ok: false, error: 'bad_request' });
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
+    const no = refuse_(b.key);
+    if (no) return out_({ ok: false, error: no });
     const sh = sheet_();
     const now = new Date();
     if (b.action === 'check') { /* passkey is right */ }
     else if (b.action === 'add') {
-      const n = String(b.n || '').slice(0, 120), size = String(b.size || '').slice(0, 10), q = Math.max(1, Math.min(999, Math.floor(Number(b.qty) || 0)));
+      const n = text_(b.n, 120), size = text_(b.size, 10), q = Math.max(1, Math.min(999, Math.floor(Number(b.qty) || 0)));
       if (!n || !size) return out_({ ok: false, error: 'missing' });
       const ex = rows_().find((r) => r.n === n && r.size === size);
-      if (ex) { const i = rowIndex_(ex.id); sh.getRange(i, 5, 1, 2).setValues([[ex.qty + q, now]]); }
-      else sh.appendRow([Utilities.getUuid().slice(0, 8), n, String(b.c || '').slice(0, 40), size, q, now]);
+      if (ex) { const i = rowIndex_(ex.id); sh.getRange(i, 5, 1, 2).setValues([[Math.min(999, ex.qty + q), now]]); }
+      else sh.appendRow([Utilities.getUuid().slice(0, 8), n, text_(b.c, 40), size, q, now]);
     }
     else if (b.action === 'change') {
       const i = rowIndex_(b.id); if (i < 0) return out_({ ok: false, error: 'not_found' });
       const cur = Math.floor(Number(sh.getRange(i, 5).getValue()) || 0);
       const d = Number(b.delta) > 0 ? 1 : -1;
-      sh.getRange(i, 5, 1, 2).setValues([[Math.max(0, cur + d), now]]);
+      sh.getRange(i, 5, 1, 2).setValues([[Math.max(0, Math.min(999, cur + d)), now]]);
     }
     else if (b.action === 'remove') {
       const i = rowIndex_(b.id); if (i > 0) sh.deleteRow(i);
     }
     else if (b.action === 'setkey') {
       const nk = String(b.newKey || '').trim();
-      if (nk.length < 6) return out_({ ok: false, error: 'short' });
+      if (nk.length < MIN_KEY || nk === PLACEHOLDER) return out_({ ok: false, error: 'short' });
       PropertiesService.getScriptProperties().setProperty('PASSKEY', nk);
     }
     else return out_({ ok: false, error: 'bad_action' });
