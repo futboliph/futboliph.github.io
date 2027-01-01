@@ -25,12 +25,15 @@ details summary{cursor:pointer}
 .links{display:flex;align-items:center;gap:6px}
 .links a{color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:600;padding:12px}
 .pill{font:inherit;background:#FFFFFF;color:#7A1218;font-size:14px;font-weight:700;min-height:44px;padding:10px 18px;border:none;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap}
-.steps{list-style:none;margin:0;padding:0;position:sticky;top:var(--hh);z-index:51;display:grid;grid-template-columns:repeat(4,1fr);background:#FFFFFF;box-shadow:0 2px 8px rgba(26,18,19,.14)}
-.steps li{display:flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:4px 6px 0;font-size:14px;font-weight:600;color:#5E5152;border-bottom:5px solid #E4D6D5;white-space:nowrap}
-.steps .no{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:800;border:1.5px solid #9B8887;box-sizing:border-box}
-.steps .done,.steps .now{border-bottom-color:#7A1218;color:#7A1218}
-.steps .now{font-weight:800}.steps .now .no,.steps .done .no{background:#7A1218;border-color:#7A1218;color:#FFFFFF}
-.steps .next{font-weight:500}
+.steps{position:sticky;top:var(--hh);z-index:51;background:#FFFFFF;box-shadow:0 2px 8px rgba(26,18,19,.14)}
+.steps ol{list-style:none;margin:0;padding:5px 0 4px;position:relative;display:grid;grid-template-columns:repeat(4,1fr)}
+.steps li{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;line-height:1.25;font-weight:600;color:#5E5152;white-space:nowrap}
+.steps .no{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:800;background:#FFFFFF;border:2px solid #9B8887;box-sizing:border-box}
+.steps .done,.steps .now{color:#7A1218}.steps .now{font-weight:800}
+.steps .now .no,.steps .done .no{background:#7A1218;border-color:#7A1218;color:#FFFFFF}
+.steps .now .no{box-shadow:0 0 0 4px #F2C9CC}
+.meter{position:absolute;left:0;right:0;top:14px;height:6px;background:#E4D6D5}
+.meter div{height:100%;background:#7A1218;border-radius:0 3px 3px 0;transition:width .45s ease}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 :root{--hh:70px;--sb:150px}
 .menu,.close,.scrim,.sm{display:none}
@@ -92,7 +95,6 @@ details summary{cursor:pointer}
 .sm.nav a{color:#FFFFFF;text-decoration:none;font-weight:600;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.16)}
 }
 @media(max-width:700px){
-.steps li{font-size:12.5px;gap:5px;padding-inline:2px}.steps .no{width:19px;height:19px;font-size:11.5px}
 .m-desc{display:none}
 .kits{padding:12px 12px 40px}.kits h2{font-size:30px}.top-h{margin-bottom:10px}.sub{font-size:14px}
 .grid,.top{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -101,7 +103,7 @@ details summary{cursor:pointer}
 .buyers{margin-top:28px}.buyers h2{font-size:24px}.find{margin-top:28px}.find label{flex:1 1 100%}
 .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-12px;padding:4px 12px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro,.meter div{transition:none!important}}
 </style>
 </head>
 <body>
@@ -129,9 +131,12 @@ details summary{cursor:pointer}
 </div>
 </nav>
 </header>
-<ol class="steps" aria-label="Order progress">
+<div class="steps">
+<div class="meter" aria-hidden="true"><div style="{{meter}}"></div></div>
+<ol aria-label="Order progress">
 <sc-for list="{{steps}}" as="t"><li class="{{t.cls}}" aria-current="{{t.cur}}"><span class="no" aria-hidden="true">{{t.no}}</span>{{t.label}}<span class="vh">{{t.say}}</span></li></sc-for>
 </ol>
+</div>
 
 <sc-if value="{{isShop}}" hint-placeholder-val="{{true}}">
 <section id="top" class="shop">
@@ -770,7 +775,15 @@ class Component extends DCLogic {
       rqCopy: () => { try { navigator.clipboard.writeText(rqText); } catch (e) {} },
       rqMessenger: 'https://m.me/futboli.ph?text=' + encodeURIComponent(rqText),
       rqMail: 'mailto:futboliph@gmail.com?subject=' + encodeURIComponent('Special jersey request') + '&body=' + encodeURIComponent(rqText),
-      steps: (() => { const at = s.view === 'pay' ? 4 : s.view === 'checkout' ? 3 : s.sel != null || s.cartOpen ? 2 : 1; return ['Pick kit', 'Size & cart', 'Details', 'Send'].map((label, n) => ({ label, no: n + 1 < at ? '✓' : String(n + 1), cls: n + 1 < at ? 'done' : n + 1 === at ? 'now' : 'next', cur: n + 1 === at ? 'step' : 'false', say: n + 1 < at ? ' (done)' : '' })); })(),
+      ...(() => {
+        const at = s.view === 'pay' ? 4 : s.view === 'checkout' ? 3 : s.sel != null || (s.cartOpen && s.cart.length) ? 2 : 1;
+        // The line reaches the current step's dot, then creeps toward the next one as the step gets filled in.
+        const part = at === 2 ? (s.selS || s.cartOpen ? 0.5 : 0) : at === 3 ? [s.fname.trim(), phPhone(s.phone), s.email.trim()].filter(Boolean).length * 0.2 : at === 4 && s.copied ? 0.5 : 0;
+        return {
+          meter: 'width: ' + ((at - 0.5 + part) * 25) + '%',
+          steps: ['Pick kit', 'Size & cart', 'Details', 'Send'].map((label, n) => ({ label, no: n + 1 < at ? '✓' : String(n + 1), cls: n + 1 < at ? 'done' : n + 1 === at ? 'now' : 'next', cur: n + 1 === at ? 'step' : 'false', say: n + 1 < at ? ' (done)' : '' })),
+        };
+      })(),
       isShop: s.view === 'shop', isCheckout: s.view === 'checkout', isPay: s.view === 'pay',
       ...this.onhandVals(open),
       cartCount: s.cart.reduce((a, c) => a + c.qty, 0),
