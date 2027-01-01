@@ -25,6 +25,14 @@ details summary{cursor:pointer}
 .links{display:flex;align-items:center;gap:6px}
 .links a{color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:600;padding:12px}
 .pill{font:inherit;background:#FFFFFF;color:#7A1218;font-size:14px;font-weight:700;min-height:44px;padding:10px 18px;border:none;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.steps{list-style:none;margin:0;padding:0;position:sticky;top:var(--hh);z-index:51;display:grid;grid-template-columns:repeat(4,1fr);background:#FFFFFF;box-shadow:0 2px 8px rgba(26,18,19,.14)}
+.steps li{display:flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:4px 6px 0;font-size:14px;font-weight:600;color:#5E5152;border-bottom:5px solid #E4D6D5;white-space:nowrap}
+.steps .no{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:800;border:1.5px solid #9B8887;box-sizing:border-box}
+.steps .done,.steps .now{border-bottom-color:#7A1218;color:#7A1218}
+.steps .now{font-weight:800}.steps .now .no,.steps .done .no{background:#7A1218;border-color:#7A1218;color:#FFFFFF}
+.steps .next{font-weight:500}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:root{--hh:70px;--sb:150px}
 .menu,.close,.scrim,.sm{display:none}
 .shop{display:grid;grid-template-columns:330px minmax(0,1fr);background:#F7F3F2}
 .intro{background:#7A1218;color:#FFFFFF}
@@ -40,15 +48,15 @@ details summary{cursor:pointer}
 .team{margin:22px 0 0}
 .team img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block;box-shadow:0 10px 24px rgba(0,0,0,.3)}
 .team figcaption{margin-top:12px;font-size:14px;line-height:1.45;color:#FBEDEE}.team strong{display:block;font-size:16px;color:#FFFFFF}
-.kits{padding:20px 28px 56px;max-width:1500px;box-sizing:border-box;width:100%;margin:0 auto}
+.kits{padding:14px 28px 56px;max-width:1500px;box-sizing:border-box;width:100%;margin:0 auto}
 .kits h2{margin:0;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;line-height:1.1;text-transform:uppercase}
 .sub{margin:0;font-size:15px;color:#5E5152}
-.top-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin-bottom:14px}
+.top-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin-bottom:10px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .card{background:#FFFFFF;border:1px solid #EADFDE;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative}
 .card .ph{font:inherit;display:block;width:100%;border:0;padding:0;background:#FFFFFF;cursor:pointer;position:relative}
 .card .ph:focus-visible{outline-offset:-4px;box-shadow:none}
-.card .ph{overflow:hidden}.card img{transform:scale(1.13);display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#FFFFFF}
+.card .ph{overflow:hidden}.card img{transform:scale(1.16);display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#FFFFFF}
 .card .tx{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card h3{margin:0;font-size:14.5px;font-weight:700;line-height:1.3;flex:1}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -61,9 +69,9 @@ details summary{cursor:pointer}
 .buyers{margin-top:36px}.buyers h2{font-size:28px}.buyers .top-h{justify-content:space-between;margin-bottom:10px}.buyers a{font-size:14px;font-weight:700;padding:10px 0}
 .strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px}
 .strip img{flex:0 0 138px;width:138px;height:215px;object-fit:cover;object-position:50% 65%;border-radius:12px;scroll-snap-align:start;background:#EADFDE}
-#fam{scroll-margin-top:60px}
+#fam{scroll-margin-top:100px}
 .trust{border-top:1px solid #F0E7E6;padding-top:14px;font-size:15px}.trust div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.trust img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 40%;border-radius:10px;display:block}
-.find{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin:44px 0 16px;scroll-margin-top:84px}
+.find{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin:44px 0 16px;scroll-margin-top:128px}
 .find label{font-size:13px;font-weight:600;color:#4A3E3F;display:flex;flex-direction:column;gap:6px;flex:0 1 340px}
 .find input{font:inherit;font-size:16px;font-weight:400;padding:12px 16px;border:1.5px solid #9B8887;border-radius:12px;background:#FFFFFF;color:#1A1213;width:100%;box-sizing:border-box}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
@@ -84,6 +92,8 @@ details summary{cursor:pointer}
 .sm.nav a{color:#FFFFFF;text-decoration:none;font-weight:600;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.16)}
 }
 @media(max-width:700px){
+.steps li{font-size:12.5px;gap:5px;padding-inline:2px}.steps .no{width:19px;height:19px;font-size:11.5px}
+.m-desc{display:none}
 .kits{padding:12px 12px 40px}.kits h2{font-size:30px}.top-h{margin-bottom:10px}.sub{font-size:14px}
 .grid,.top{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .card .tx{padding:8px 10px 10px;gap:6px}.card h3{font-size:13.5px}.price{font-size:17px}
@@ -119,6 +129,9 @@ details summary{cursor:pointer}
 </div>
 </nav>
 </header>
+<ol class="steps" aria-label="Order progress">
+<sc-for list="{{steps}}" as="t"><li class="{{t.cls}}" aria-current="{{t.cur}}"><span class="no" aria-hidden="true">{{t.no}}</span>{{t.label}}<span class="vh">{{t.say}}</span></li></sc-for>
+</ol>
 
 <sc-if value="{{isShop}}" hint-placeholder-val="{{true}}">
 <section id="top" class="shop">
@@ -247,7 +260,7 @@ details summary{cursor:pointer}
 </div>
 </section>
 
-<section id="prices" style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 24px; scroll-margin-top: 80px">
+<section id="prices" style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 24px; scroll-margin-top: 124px">
 <h2 style="margin: 0 0 8px; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 40px; text-transform: uppercase">Price guide</h2>
 <p style="margin: 0 0 24px; font-size: 16px; color: #4A3E3F">Usual prices. A few kits cost less or more, and not every option is offered for every kit, so each kit in the catalog lists its exact prices and options. Sizes S to 4XL. 3XL and 4XL are for the fan version only where noted.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 20px">
@@ -281,7 +294,7 @@ details summary{cursor:pointer}
 </div>
 </section>
 
-<section id="fan-vs-player" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 8px; scroll-margin-top: 80px">
+<section id="fan-vs-player" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 8px; scroll-margin-top: 124px">
 <h2 style="margin: 0 0 8px; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 40px; text-transform: uppercase">Fan vs. player version</h2>
 <p style="margin: 0 0 24px; font-size: 16px; color: #4A3E3F">Not sure which to get? Here’s the difference.</p><div style="display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 24px"><img src="assets/4e7b1195ce27920f8dd6dd7e0c29bf96.jpg" alt="Player version vs fan version on the same kit: player version has thin lightweight fabric, a heat-applied flat badge, a slim athletic cut and laser-cut ventilation; fan version has thicker durable fabric, an embroidered raised badge, a relaxed regular fit and a standard polyester weave" loading="lazy" style="flex: 1 1 420px; min-width: 0; max-width: 100%; height: auto; border-radius: 16px; display: block"><img src="assets/779cb0facefc97a369525dc47cf2183c.jpg" alt="Close-up of fabric: fan version with an embroidered logo on smooth polyester, player version with a rubberized heat-press logo on textured fabric" loading="lazy" style="flex: 1 1 420px; min-width: 0; max-width: 100%; height: auto; border-radius: 16px; display: block"></div>
 <div style="display: flex; flex-wrap: wrap; gap: 20px">
@@ -296,7 +309,7 @@ details summary{cursor:pointer}
 </div>
 </section>
 
-<section id="order" style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 24px; scroll-margin-top: 80px">
+<section id="order" style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 24px; scroll-margin-top: 124px">
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; margin-bottom: 24px"><img src="assets/003e81002b0cb1022ea692f4d2e9cc82.jpg" alt="FUTBOLI collecting pre-orders poster" loading="lazy" style="width: 140px; aspect-ratio: 518 / 640; object-fit: cover; border-radius: 14px; flex: none"><h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 40px; text-transform: uppercase">How to order</h2></div>
 <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px">
 <li style="flex: 1 1 240px; background: #FFFFFF; border: 1px solid #EADFDE; border-radius: 18px; padding: 24px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 44px; color: #7A1218; line-height: 1">01</span><h3 style="margin: 12px 0 6px; font-size: 18px">Pick your kit</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A3E3F">Find it in the catalog above and choose your version, size and print.</p></li>
@@ -326,14 +339,14 @@ details summary{cursor:pointer}
 <sc-if value="{{fansMore}}" hint-placeholder-val="{{true}}"><div style="text-align: center; margin-top: 18px"><button type="button" onClick="{{fansToggle}}" aria-expanded="{{fansAll}}" style="font: inherit; min-height: 48px; padding: 12px 24px; border-radius: 999px; border: none; background: #7A1218; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer">{{fansLabel}}</button></div></sc-if>
 </div>
 </section>
-<section id="faqs" style="max-width: 900px; margin: 0 auto; padding: 24px 24px 64px; scroll-margin-top: 80px">
+<section id="faqs" style="max-width: 900px; margin: 0 auto; padding: 24px 24px 64px; scroll-margin-top: 124px">
 <h2 style="margin: 0 0 12px; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 44px; text-transform: uppercase">FAQs</h2>
 <details style="border-bottom: 1px solid #EADFDE"><summary style="font-size: 18px; font-weight: 700; padding: 18px 0; min-height: 44px; list-style-position: inside">Size chart</summary><div style="margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: #4A3E3F">Fan version comes in S to 4XL, player version in S to 2XL, kids sets in sizes 16 to 28 (ages 2 to 13). Not sure about your size? DM us on <a href="https://www.instagram.com/futbolikitsbackup/">Instagram @futbolikitsbackup</a> and we’ll help.<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px"><a href="assets/fce0a60b851741a4814efd34f677f90a.jpg" target="_blank" rel="noopener" style="flex: 1 1 220px; max-width: 280px; display: block"><img src="assets/fce0a60b851741a4814efd34f677f90a.jpg" alt="Fan version size chart: length, width and the height and weight each size fits" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block"></a><a href="assets/56a823aebf584a1db0cf1a973f33a9f4.jpg" target="_blank" rel="noopener" style="flex: 1 1 220px; max-width: 280px; display: block"><img src="assets/56a823aebf584a1db0cf1a973f33a9f4.jpg" alt="Kids set size chart: length, width and the height and weight each size fits" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block"></a><a href="assets/c59caed52d2f6203b89c6106431a97d7.jpg" target="_blank" rel="noopener" style="flex: 1 1 220px; max-width: 280px; display: block"><img src="assets/c59caed52d2f6203b89c6106431a97d7.jpg" alt="Player version size chart: length, width and the height and weight each size fits" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block"></a><a href="assets/32d2d7b2470024f3b185bb172e6fc0be.jpg" target="_blank" rel="noopener" style="flex: 1 1 220px; max-width: 280px; display: block"><img src="assets/32d2d7b2470024f3b185bb172e6fc0be.jpg" alt="Women’s cropped jersey size chart: length, width and the height and weight each size fits" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block"></a></div></div></details>
 <details style="border-bottom: 1px solid #EADFDE"><summary style="font-size: 18px; font-weight: 700; padding: 18px 0; min-height: 44px; list-style-position: inside">How long do jerseys take to arrive?</summary><ul style="margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: #4A3E3F"><li>Next-day delivery if the kit is on hand.</li><li>1 to 2 weeks if it’s a pre-order.</li></ul></details>
 <details style="border-bottom: 1px solid #EADFDE"><summary style="font-size: 18px; font-weight: 700; padding: 18px 0; min-height: 44px; list-style-position: inside">Returns and exchanges</summary><p style="margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: #4A3E3F">DM us on <a href="https://www.instagram.com/futbolikitsbackup/">Instagram @futbolikitsbackup</a> or <a href="https://m.me/futboli.ph">Facebook</a> and we’ll sort it out with you.</p></details>
 <details style="border-bottom: 1px solid #EADFDE"><summary style="font-size: 18px; font-weight: 700; padding: 18px 0; min-height: 44px; list-style-position: inside">Care guide: how to wash your football kit</summary><div style="margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: #4A3E3F"><ol style="margin: 0 0 12px; padding-left: 20px"><li style="margin-bottom: 10px"><strong>Step 1: Turn inside out.</strong> Turn your jersey inside out before washing to protect the prints, names, numbers, and logos.</li><li style="margin-bottom: 10px"><strong>Step 2: Use cold water.</strong> Wash your jersey using cold water (30°C or below) to prevent damage to the fabric and prints.</li><li style="margin-bottom: 10px"><strong>Step 3: Use mild detergent.</strong> Use a small amount of mild laundry detergent. Avoid bleach, fabric softeners, and harsh chemicals.</li><li style="margin-bottom: 10px"><strong>Step 4: Wash gently.</strong> Hand wash your jersey whenever possible. Avoid scrubbing, twisting, or wringing the fabric.</li><li style="margin-bottom: 10px"><strong>Step 5: Rinse thoroughly.</strong> Rinse with clean, cold water until all detergent is removed.</li><li style="margin-bottom: 10px"><strong>Step 6: Air dry only.</strong> Hang or lay your jersey flat in a shaded, well-ventilated area. Avoid direct sunlight and tumble dryers.</li><li style="margin-bottom: 10px"><strong>Step 7: Store properly.</strong> Make sure your jersey is completely dry before folding and storing it in a cool, dry place.</li></ol><p style="margin: 0 0 6px; font-weight: 700; color: #1A1213">Important reminders</p><ul style="margin: 0; padding-left: 20px"><li>Never iron directly over prints, names, numbers, or logos.</li><li>Avoid hot water and high temperatures.</li><li>Do not leave your jersey soaking for long periods.</li><li>Avoid washing with rough or heavy clothing.</li><li>Always check the garment’s care label before washing.</li></ul></div></details>
 </section>
-<section id="request" style="background: #7A1218; color: #FFFFFF; scroll-margin-top: 80px">
+<section id="request" style="background: #7A1218; color: #FFFFFF; scroll-margin-top: 124px">
 <div style="max-width: 900px; margin: 0 auto; padding: 56px 24px">
 <h2 style="margin: 0 0 8px; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 40px; text-transform: uppercase">Special request</h2>
 <p style="margin: 0 0 24px; font-size: 17px; line-height: 1.6; color: #FBEDEE">Can’t find the jersey you’re looking for? Submit a special request, and let us source it for you!</p>
@@ -431,13 +444,13 @@ details summary{cursor:pointer}
 </sc-if>
 
 <sc-if value="{{mOpen}}" hint-placeholder-val="{{false}}">
-<div style="position: fixed; inset: 0; background: rgba(26,18,19,0.55); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px">
-<div role="dialog" aria-modal="true" aria-label="Add to cart" style="background: #FFFFFF; border-radius: 20px; width: 520px; max-width: 100%; max-height: 92vh; overflow-y: auto; padding: 26px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="position: fixed; inset: 0; background: rgba(26,18,19,0.55); z-index: 50; display: flex; align-items: center; justify-content: center; padding: calc(var(--sb) + 12px) 16px 16px">
+<div role="dialog" aria-modal="true" aria-label="Add to cart" style="background: #FFFFFF; border-radius: 20px; width: 520px; max-width: 100%; max-height: 100%; overflow-y: auto; padding: 26px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; justify-content: space-between; gap: 12px; align-items: flex-start">
-<div><p style="margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #7A1218">{{mCat}}</p><h2 style="margin: 0; font-size: 22px; line-height: 1.25">{{mName}}</h2><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4A3E3F">{{mDesc}}</p></div>
+<div><p style="margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #7A1218">{{mCat}}</p><h2 style="margin: 0; font-size: 22px; line-height: 1.25">{{mName}}</h2><p class="m-desc" style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #4A3E3F">{{mDesc}}</p></div>
 <button type="button" onClick="{{mClose}}" aria-label="Close" style="font: inherit; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid #EADFDE; background: #FFFFFF; cursor: pointer; font-size: 20px">×</button>
 </div>
-<div style="display: flex; gap: 10px"><sc-if value="{{mImg}}" hint-placeholder-val="{{false}}"><img src="{{mImg}}" alt="{{mName}}, product photo" style="flex: 1 1 0; min-width: 0; width: 100%; height: clamp(150px, 26vh, 300px); object-fit: contain; background: #F4EEEC; border-radius: 14px"></sc-if><sc-if value="{{mImg2}}" hint-placeholder-val="{{false}}"><img src="{{mImg2}}" alt="{{mName}}, worn" style="flex: 1 1 0; min-width: 0; width: 100%; height: clamp(150px, 26vh, 300px); object-fit: cover; background: #F4EEEC; border-radius: 14px"></sc-if></div>
+<div style="display: flex; gap: 10px"><sc-if value="{{mImg}}" hint-placeholder-val="{{false}}"><img src="{{mImg}}" alt="{{mName}}, product photo" style="flex: 1 1 0; min-width: 0; width: 100%; height: clamp(120px, 20vh, 260px); object-fit: contain; background: #F4EEEC; border-radius: 14px"></sc-if><sc-if value="{{mImg2}}" hint-placeholder-val="{{false}}"><img src="{{mImg2}}" alt="{{mName}}, worn" style="flex: 1 1 0; min-width: 0; width: 100%; height: clamp(120px, 20vh, 260px); object-fit: cover; background: #F4EEEC; border-radius: 14px"></sc-if></div>
 <div style="display: flex; flex-direction: column; gap: 8px">
 <span style="font-size: 14px; font-weight: 700">Size</span>
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
@@ -479,7 +492,7 @@ details summary{cursor:pointer}
 </sc-if>
 
 <sc-if value="{{cartOpen}}" hint-placeholder-val="{{false}}">
-<div style="position: fixed; inset: 0; background: rgba(26,18,19,0.55); z-index: 40; display: flex; justify-content: flex-end">
+<div style="position: fixed; inset: 0; background: rgba(26,18,19,0.55); z-index: 40; display: flex; justify-content: flex-end; padding-top: var(--sb)">
 <div role="dialog" aria-modal="true" aria-label="Your cart" style="background: #FFFFFF; width: 440px; max-width: 100%; height: 100%; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto">
 <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 32px; text-transform: uppercase">Your cart</h2><button type="button" onClick="{{closeCart}}" aria-label="Close cart" style="font: inherit; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #EADFDE; background: #FFFFFF; cursor: pointer; font-size: 20px">×</button></div>
 <sc-if value="{{cartEmpty}}" hint-placeholder-val="{{false}}"><p style="margin: 24px 0; font-size: 15px; color: #6B5E5F">Your cart is empty. Pick a kit from the catalog.</p></sc-if>
@@ -587,7 +600,14 @@ class Component extends DCLogic {
     this.onKey = (e) => { if (e.key === 'Escape') this.setState({ menu: false, sel: null, cartOpen: false }); };
     document.addEventListener('keydown', this.onKey);
     // Keep the intro in view while the kits scroll, even when it is taller than the screen.
-    this.fit = () => { const p = document.querySelector('.intro-in'), h = document.querySelector('header'); if (p && h) p.style.top = Math.min(h.offsetHeight, innerHeight - p.offsetHeight) + 'px'; };
+    this.fit = () => {
+      const p = document.querySelector('.intro-in'), h = document.querySelector('header'), st = document.querySelector('.steps'), root = document.documentElement.style;
+      if (!h || !st) return;
+      root.setProperty('--hh', h.offsetHeight + 'px'); // the step bar sticks right under the header
+      root.setProperty('--sb', st.getBoundingClientRect().bottom + 'px'); // pop-ups open below the step bar
+      if (p) p.style.top = Math.min(h.offsetHeight + st.offsetHeight, innerHeight - p.offsetHeight) + 'px';
+    };
+    addEventListener('scroll', this.fit, { passive: true });
     addEventListener('resize', this.fit); addEventListener('load', this.fit); this.fit();
     // Ad links: ?kit=mexico-26-27-home-kit opens that kit's order pop-up. An unknown kit just shows the shop.
     const want = new URLSearchParams(location.search).get('kit');
@@ -595,7 +615,7 @@ class Component extends DCLogic {
     if (at >= 0) this.setState({ sel: at });
   }
   componentDidUpdate() { this.fit(); }
-  componentWillUnmount() { document.removeEventListener('keydown', this.onKey); removeEventListener('resize', this.fit); removeEventListener('load', this.fit); clearTimeout(this.addedT); if (this.ohUnsub) this.ohUnsub(); }
+  componentWillUnmount() { document.removeEventListener('keydown', this.onKey); removeEventListener('resize', this.fit); removeEventListener('scroll', this.fit); removeEventListener('load', this.fit); clearTimeout(this.addedT); if (this.ohUnsub) this.ohUnsub(); }
   async initOnhand() {
     try {
       const c = typeof window !== 'undefined' ? window.claude : null;
@@ -750,6 +770,7 @@ class Component extends DCLogic {
       rqCopy: () => { try { navigator.clipboard.writeText(rqText); } catch (e) {} },
       rqMessenger: 'https://m.me/futboli.ph?text=' + encodeURIComponent(rqText),
       rqMail: 'mailto:futboliph@gmail.com?subject=' + encodeURIComponent('Special jersey request') + '&body=' + encodeURIComponent(rqText),
+      steps: (() => { const at = s.view === 'pay' ? 4 : s.view === 'checkout' ? 3 : s.sel != null || s.cartOpen ? 2 : 1; return ['Pick kit', 'Size & cart', 'Details', 'Send'].map((label, n) => ({ label, no: n + 1 < at ? '✓' : String(n + 1), cls: n + 1 < at ? 'done' : n + 1 === at ? 'now' : 'next', cur: n + 1 === at ? 'step' : 'false', say: n + 1 < at ? ' (done)' : '' })); })(),
       isShop: s.view === 'shop', isCheckout: s.view === 'checkout', isPay: s.view === 'pay',
       ...this.onhandVals(open),
       cartCount: s.cart.reduce((a, c) => a + c.qty, 0),
