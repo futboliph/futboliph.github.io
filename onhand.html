@@ -6,14 +6,14 @@
 <title>FUTBOLI On Hand</title>
 <meta name="description" content="Live stock board for FUTBOLI PH football jerseys that are on hand and ready to take home. Shoppers see each jersey with the sizes left; staff unlock it with a team passkey to add stock and tap one less when a jersey sells at the pop-up. Maroon, green and gold, built for phones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a pop-up stall's chalkboard, quick and warm
    IDEA: the stock tag rail behind the counter, live
    PICTURE: the jersey list itself, size tags as hang-tags
    COLOUR and TYPE: maroon field, pine green, gold accent; Archivo 900 italic + Inter
    LAYOUT: one column, big tap targets, staff panel under the list */
-:root{color-scheme:light dark;--bg:light-dark(#F7F1EF,#1A0D0F);--card:light-dark(#FFFFFF,#2A1518);--ink:light-dark(#1A1213,#F6ECEA);--mute:light-dark(#6B5E5F,#C9B6B6);--line:light-dark(#EADFDE,#3E2629);--mar:#7A1218;--pine:#0E3B2C;--gold:#FFC23D;--tag:light-dark(#F3E6E6,#3A1C20);--tagink:light-dark(#7A1218,#FFD5D8);--err:light-dark(#A3141C,#FF8A8F);--ok:light-dark(#0E3B2C,#8FE0B8)}
+:root{color-scheme:light dark;--bg:light-dark(#F7F1EF,#1A0D0F);--card:light-dark(#FFFFFF,#2A1518);--ink:light-dark(#1A1213,#F6ECEA);--mute:light-dark(#6B5E5F,#C9B6B6);--line:light-dark(#EADFDE,#3E2629);--mar:#7A1218;--pine:#7A1218;--gold:#F2C9CC;--tag:light-dark(#F3E6E6,#3A1C20);--tagink:light-dark(#7A1218,#FFD5D8);--err:light-dark(#A3141C,#FF8A8F);--ok:light-dark(#7A1218,#8FE0B8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -21,7 +21,7 @@ header{background:radial-gradient(ellipse at 30% 40%,#7E0B12 0%,#5A0508 70%,#3E0
 header::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:repeating-conic-gradient(#1A1213 0% 25%,#fff 0% 50%) 0 0/14px 14px}
 .wrap{max-width:900px;margin:0 auto}
 .eye{margin:0;font-size:13px;font-weight:800;color:var(--gold)}
-h1{margin:6px 0 10px;font:italic 900 clamp(40px,8vw,64px)/1 Archivo,Inter,sans-serif;text-transform:uppercase;text-wrap:balance}
+h1{margin:6px 0 10px;font:400 clamp(40px,8vw,64px)/1 Anton,Inter,sans-serif;text-transform:uppercase;text-wrap:balance}
 .sub{margin:0;max-width:560px;color:#F3E2E2}
 .live{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:rgba(255,255,255,.12);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700}
 .dot{width:10px;height:10px;border-radius:50%;background:#7CE0A6;box-shadow:0 0 0 0 rgba(124,224,166,.7);animation:p 2s infinite}
