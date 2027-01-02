@@ -91,7 +91,7 @@ details summary{cursor:pointer;font-weight:700;color:var(--tagink);padding:8px 0
 <div id="aMatches" class="pick"></div>
 <div id="aSizes" class="pick"></div>
 <form id="addF" class="row" hidden><label style="flex:0 1 140px">How many<input id="aQty" type="number" min="1" max="999" inputmode="numeric" value="1"></label><button class="btn b-pine" type="submit">Add to on hand</button></form>
-<details><summary>Change the passkey</summary><form id="keyF" class="row" style="margin-top:8px"><label>New passkey (6+ characters)<input id="nk" type="password" autocomplete="new-password"></label><button class="btn b-ghost" type="submit">Save passkey</button></form></details>
+<details><summary>Change the passkey</summary><form id="keyF" class="row" style="margin-top:8px"><label>New passkey (8+ characters)<input id="nk" type="password" autocomplete="new-password"></label><button class="btn b-ghost" type="submit">Save passkey</button></form></details>
 <button id="lock" class="btn b-ink" type="button" style="align-self:flex-start">Lock</button>
 </div>
 <p id="err" class="err" role="alert" hidden></p><p id="ok" class="ok" role="status" hidden></p>
@@ -135,9 +135,10 @@ async function post(body) {
     return d;
   } finally { busy = false; render(); }
 }
+const why = (e) => ({ locked: 'Too many wrong passkeys. Changes are paused for 15 minutes. You can still edit the sheet directly.', not_set: 'No passkey is set yet. Set one in the stock script first.' })[e && e.error];
 const fail = (e) => {
   if (e && e.error === 'bad_key') { unlocked = false; key = ''; try { sessionStorage.removeItem('oh-key'); } catch (x) {} render(); return say('', 'The passkey was changed. Enter the new one.'); }
-  say('', 'Couldn’t save. Check your connection and try again.');
+  say('', why(e) || 'Couldn’t save. Check your connection and try again.');
 };
 
 function render() {
@@ -189,7 +190,7 @@ $('unlockF').addEventListener('submit', async (e) => {
   if (!API) return say('', 'Live stock isn’t connected yet.');
   key = $('key').value.trim();
   try { await post({ action: 'check' }); unlocked = true; $('key').value = ''; try { sessionStorage.setItem('oh-key', key); } catch (x) {} say('', ''); render(); }
-  catch (x) { key = ''; say('', x && x.error === 'bad_key' ? 'Wrong passkey.' : 'Couldn’t check the passkey. Try again.'); }
+  catch (x) { key = ''; say('', x && x.error === 'bad_key' ? 'Wrong passkey.' : why(x) || 'Couldn’t check the passkey. Try again.'); }
 });
 $('lock').addEventListener('click', () => { unlocked = false; key = ''; try { sessionStorage.removeItem('oh-key'); } catch (x) {} say('', ''); render(); });
 
@@ -207,7 +208,7 @@ $('addF').addEventListener('submit', (e) => {
 $('keyF').addEventListener('submit', (e) => {
   e.preventDefault();
   const nk = $('nk').value.trim();
-  if (nk.length < 6) return say('', 'Use at least 6 characters.');
+  if (nk.length < 8) return say('', 'Use at least 8 characters.');
   post({ action: 'setkey', newKey: nk }).then(() => { key = nk; try { sessionStorage.setItem('oh-key', nk); } catch (x) {} $('nk').value = ''; say('Passkey changed. Share the new one with your team.'); }).catch(fail);
 });
 
